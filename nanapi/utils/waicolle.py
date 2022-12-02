@@ -281,7 +281,7 @@ def get_current_date() -> date:
 
 class TagRoll(BaseMediaRoll):
     DAILY_BASE_PRICE = 150
-    DAILY_NB = 1
+    DAILY_NB = 2
     daily_rolls: dict[str, Self] = {}
 
     def __init__(
@@ -373,7 +373,7 @@ class TagRoll(BaseMediaRoll):
 
 
 class SeasonalRoll(BaseMediaRoll):
-    WEEKLY_BASE_PRICE = 600
+    WEEKLY_BASE_PRICE = 300
     WEEKLY_NB = 5
     weekly_rolls: dict[tuple[int, MEDIA_SELECT_IDS_BY_SEASON_SEASON], 'SeasonalRoll'] = {}
 
