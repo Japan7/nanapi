@@ -12,6 +12,7 @@ from gel import AsyncIOClient, AsyncIOExecutor
 from gel.errors import CardinalityViolationError, ConstraintViolationError
 from meilisearch_python_sdk.models.search import SearchResults
 
+from nanapi.database.anilist.c_edge_select_filter_chara import CEdgeSelectFilterCharaResult
 from nanapi.database.anilist.c_edge_select_filter_media import (
     c_edge_select_filter_media,
 )
@@ -86,6 +87,9 @@ from nanapi.database.waicolle.player_tracked_items import (
     player_tracked_items,
 )
 from nanapi.database.waicolle.rerollop_insert import rerollop_insert
+from nanapi.database.waicolle.roll_details_edges import roll_details_edges
+from nanapi.database.waicolle.roll_details_trackers import roll_details_trackers
+from nanapi.database.waicolle.roll_details_waifus import roll_details_waifus
 from nanapi.database.waicolle.rollop_insert import rollop_insert
 from nanapi.database.waicolle.trade_commit import trade_commit
 from nanapi.database.waicolle.trade_delete import TradeDeleteResult, trade_delete
@@ -138,6 +142,7 @@ from nanapi.models.waicolle import (
     ReorderWaifuBody,
     RerollBody,
     RerollResponse,
+    RollCharacterDetails,
     RollData,
     S,
     SearchWaifusBody,
@@ -807,6 +812,40 @@ async def get_player_collection_album(
 ##########
 # Waifus #
 ##########
+@router.oauth2_client.post('/waifus/roll-details', response_model=list[RollCharacterDetails])
+async def get_roll_character_details(
+    ids_al: list[int], edgedb: AsyncIOClient = Depends(get_client_edgedb)
+) -> list[RollCharacterDetails]:
+    """Get character edges, ownership, and trackers for roll results in one request.
+
+    Duplicate IDs are returned once; unknown IDs have empty detail lists.
+    """
+    if not ids_al:
+        return []
+    edges, waifus, trackers = await asyncio.gather(
+        roll_details_edges(edgedb, ids_al=ids_al),
+        roll_details_waifus(edgedb, ids_al=ids_al),
+        roll_details_trackers(edgedb, ids_al=ids_al),
+    )
+    details = {
+        id_al: RollCharacterDetails(id_al=id_al, edges=[], waifus=[], trackers=[])
+        for id_al in ids_al
+    }
+    for edge in edges:
+        details[edge.character.id_al].edges.append(
+            CEdgeSelectFilterCharaResult.model_validate(edge.model_dump(), from_attributes=True)
+        )
+    for waifu in waifus:
+        details[waifu.character.id_al].waifus.append(
+            WaifuSelectResult.model_validate(waifu.model_dump(), from_attributes=True)
+        )
+    for tracker in trackers:
+        player = PlayerSelectResult.model_validate(tracker.model_dump(), from_attributes=True)
+        for character in tracker.characters:
+            details[character.id_al].trackers.append(player)
+    return list(details.values())
+
+
 @router.oauth2_client.get(
     '/waifus',
     response_model=list[WaifuSelectResult],

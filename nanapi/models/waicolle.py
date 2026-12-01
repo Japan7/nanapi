@@ -5,6 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+from nanapi.database.anilist.c_edge_select_filter_chara import CEdgeSelectFilterCharaResult
 from nanapi.database.anilist.media_select import MediaSelectResult
 from nanapi.database.anilist.staff_select import StaffSelectResult
 from nanapi.database.waicolle.collection_get_by_id import CollectionGetByIdResult
@@ -147,6 +148,13 @@ class RollData(BaseModel):
 
 class PlayerSelectResult(PlayerSelectAllResult):
     pass
+
+
+class RollCharacterDetails(BaseModel):
+    id_al: int
+    edges: list[CEdgeSelectFilterCharaResult]
+    waifus: list[WaifuSelectResult]
+    trackers: list[PlayerSelectResult]
 
 
 class CollageResult(BaseModel):
