@@ -1,3 +1,7 @@
+import re
+from collections import Counter
+from typing import cast
+
 from gel import AsyncIOClient
 
 from nanapi.database.wrapped.wrapped_get_link_stats import (
@@ -5,7 +9,12 @@ from nanapi.database.wrapped.wrapped_get_link_stats import (
     wrapped_get_link_stats,
 )
 from nanapi.models.wrapped import WrappedEmbed
-from nanapi.utils.wrapped.common import COLOR_TWITTER, get_wrapped_footer, get_year_bounds
+from nanapi.utils.wrapped.common import (
+    COLOR_TWITTER,
+    get_medal,
+    get_wrapped_footer,
+    get_year_bounds,
+)
 
 # ============================================================================
 # Constants
@@ -25,6 +34,14 @@ PLATFORMS = [
     ('wikipedia_count', '📚', 'Wikipedia', 'The intellectual. Actually reads sources. 📚'),
     ('steam_count', '🎮', 'Steam', 'Gamer alert. Your backlog must be massive. 🎮'),
 ]
+
+
+TWITTER_STATUS_URL = re.compile(
+    r'https?://(?:www\.)?(?:x\.com|twitter\.com|vxtwitter\.com|fixupx\.com|'
+    r'fxtwitter\.com|fixvx\.com|girlcockx\.com)/([a-zA-Z0-9_]{1,15})/status(?:es)?/(\d+)',
+    re.IGNORECASE,
+)
+HASHTAG = re.compile(r'(?<![\w#])#([^\W_][\w]*)', re.UNICODE)
 
 
 # ============================================================================
@@ -81,6 +98,64 @@ def build_link_stats_embed(
     )
 
 
+def build_twitter_stats_embeds(stats: WrappedGetLinkStatsResult, year: int) -> list[WrappedEmbed]:
+    """Rank shared tweet authors and hashtags found in their embedded text."""
+    users: Counter[str] = Counter()
+    hashtags: Counter[str] = Counter()
+
+    for message in stats.twitter_messages:
+        tweets = list(TWITTER_STATUS_URL.finditer(message.content))
+        users.update(match.group(1).lower() for match in tweets)
+        tweet_ids = {match.group(2) for match in tweets}
+        seen_embeds: set[str] = set()
+        for embed in message.embeds or []:
+            if not isinstance(embed, dict):
+                continue
+            embed_data = cast(dict[str, object], embed)
+            url = embed_data.get('url')
+            description = embed_data.get('description')
+            if not isinstance(url, str) or not isinstance(description, str):
+                continue
+            match = TWITTER_STATUS_URL.match(url)
+            if not match or match.group(2) not in tweet_ids or match.group(2) in seen_embeds:
+                continue
+            seen_embeds.add(match.group(2))
+            hashtags.update(tag.casefold() for tag in HASHTAG.findall(description))
+
+    embeds: list[WrappedEmbed] = []
+    for title, intro, prefix, counts in (
+        ('🐦 Top Twitter users', 'These are the accounts you shared most this year.', '@', users),
+        (
+            '#️⃣ Top Twitter hashtags',
+            'These hashtags appeared most often in the tweets you shared this year.',
+            '#',
+            hashtags,
+        ),
+    ):
+        top = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:5]
+        if top:
+            embeds.append(
+                WrappedEmbed(
+                    title=f'{title} in {year}',
+                    description=intro
+                    + '\n\n'
+                    + '\n'.join(
+                        f'{get_medal(i)} '
+                        + (
+                            f'[**@{name}**](https://x.com/{name})'
+                            if prefix == '@'
+                            else f'**#{name}**'
+                        )
+                        + f' × **{count:,}**'
+                        for i, (name, count) in enumerate(top)
+                    ),
+                    color=COLOR_TWITTER,
+                    footer=get_wrapped_footer(year),
+                )
+            )
+    return embeds
+
+
 # ============================================================================
 # Public API
 # ============================================================================
@@ -107,4 +182,5 @@ async def get_link_stats_embeds(
     if embed:
         embeds.append(embed)
 
+    embeds.extend(build_twitter_stats_embeds(stats, year))
     return embeds

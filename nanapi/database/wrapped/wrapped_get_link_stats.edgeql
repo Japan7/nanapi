@@ -23,6 +23,15 @@ select {
   twitter_count := count(
     link_messages filter re_test('https?://(www\\.)?(x\\.com|twitter\\.com|vxtwitter\\.com|fixupx\\.com|fxtwitter\\.com|fixvx\\.com|girlcockx\\.com)', .content)
   ),
+  twitter_messages := (
+    select link_messages {
+      content,
+      embeds := <array<json>>(
+        .data['embeds'] if json_typeof(.data['embeds']) = 'array' else <json>[]
+      ),
+    }
+    filter re_test('https?://(www\\.)?(x\\.com|twitter\\.com|vxtwitter\\.com|fixupx\\.com|fxtwitter\\.com|fixvx\\.com|girlcockx\\.com)/', .content)
+  ),
   # Reddit (reddit.com, vxreddit)
   reddit_count := count(
     link_messages filter re_test('https?://(www\\.)?(reddit\\.com|vxreddit\\.com|old\\.reddit\\.com)', .content)
