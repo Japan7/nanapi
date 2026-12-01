@@ -213,15 +213,18 @@ class BaseMediaRoll(BaseRoll, metaclass=abc.ABCMeta):
     ) -> list[MediasPoolResult]:
         assert self.ids_al is not None
         ids_al = tuple(sorted(self.ids_al))
-        pool = await self._cached_medias_pool(
-            executor, ids_al=ids_al, discord_id=discord_id, genred=self.genred
+        if self.genred and discord_id is not None:
+            return await medias_pool(
+                executor, ids_al=list(ids_al), discord_id=discord_id, genred=True
+            )
+        return await self._cached_medias_pool(
+            executor, ids_al=ids_al, discord_id=None, genred=self.genred
         )
-        return pool
 
     @classmethod
     @alru_cache(
         maxsize=1024,
-        ttl=timedelta(days=1).seconds,
+        ttl=timedelta(days=1).total_seconds(),
         key=lambda *args, **kwargs: (
             kwargs.get('ids_al'),
             kwargs.get('discord_id'),
