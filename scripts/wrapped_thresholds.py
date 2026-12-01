@@ -28,6 +28,7 @@ class _MessageRow(Protocol):
     author_id: str
     timestamp: datetime
     content: str
+    reactor_count: int
 
 
 class _Participant(Protocol):
@@ -82,7 +83,7 @@ async def _collect_message_and_emote_stats(
     db: gel.AsyncIOClient,
     start: datetime,
     end: datetime,
-) -> tuple[list[int], list[int], list[float], list[float], list[float]]:
+) -> tuple[list[int], list[int], list[int], list[float], list[float], list[float]]:
     raw_rows = await _query(
         db,
         """
@@ -90,6 +91,9 @@ async def _collect_message_and_emote_stats(
             author_id,
             timestamp,
             content,
+            reactor_count := count(distinct (
+                select .reactions filter .user_id != .message.author_id
+            ).user_id),
         }
         FILTER .timestamp >= <datetime>$s
           AND .timestamp < <datetime>$e
@@ -101,12 +105,16 @@ async def _collect_message_and_emote_stats(
     rows = cast(list[_MessageRow], raw_rows)
 
     msg_counts: Counter[str] = Counter()
+    top_reactor_counts: dict[str, int] = {}
     emote_counts: Counter[str] = Counter()
     by_author_day: dict[str, dict[date, list[datetime]]] = defaultdict(lambda: defaultdict(list))
     emote_re = re.compile(r'<a?:([^:]+):[0-9]+>')
 
     for row in rows:
         msg_counts[row.author_id] += 1
+        top_reactor_counts[row.author_id] = max(
+            top_reactor_counts.get(row.author_id, 0), row.reactor_count
+        )
         emotes = len(emote_re.findall(row.content))
         if emotes > 0:
             emote_counts[row.author_id] += emotes
@@ -138,6 +146,7 @@ async def _collect_message_and_emote_stats(
 
     return (
         list(msg_counts.values()),
+        [count for count in top_reactor_counts.values() if count > 0],
         list(emote_counts.values()),
         first_hours,
         last_hours,
@@ -326,11 +335,17 @@ async def compute_thresholds(year: int, end_month: int | None, client_username: 
         print(f'Wrapped thresholds for {range_label} (client={client_username})')
         print('=' * 88)
 
-        msg_counts, emote_counts, first_h, last_h, avg_h = await _collect_message_and_emote_stats(
-            db, start, end
-        )
+        (
+            msg_counts,
+            top_reactors,
+            emote_counts,
+            first_h,
+            last_h,
+            avg_h,
+        ) = await _collect_message_and_emote_stats(db, start, end)
         print('\n[messages.py]')
         print(_format_percentiles('message_count', msg_counts))
+        print(_format_percentiles('top_message_reactors (>0)', top_reactors))
         print(_format_percentiles('night_avg_hours', avg_h, precision=2))
         print(_format_percentiles('night_last_msg_hour', last_h, precision=2))
         print(_format_percentiles('night_first_msg_hour', first_h, precision=2))

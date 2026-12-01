@@ -109,6 +109,18 @@ select {
       count := count(.elements)
     }
   ),
+  top_reacted_messages := (
+    select messages {
+      guild_id,
+      channel_id,
+      message_id,
+      content,
+      reactor_count := count(distinct (select .reactions filter .user_id != discord_id).user_id),
+    }
+    filter .reactor_count > 0
+    order by .reactor_count desc then .timestamp desc then .message_id
+    limit 5
+  ),
   channel_distribution := (
     with channel_groups := (
       group messages
@@ -129,6 +141,14 @@ select {
 class WrappedGetMessageStatsResultWeekdayDistribution(BaseModel):
     count: int
     weekday: int
+
+
+class WrappedGetMessageStatsResultTopReactedMessages(BaseModel):
+    channel_id: str
+    content: str
+    guild_id: str | None
+    message_id: str
+    reactor_count: int
 
 
 class WrappedGetMessageStatsResultMonthDistribution(BaseModel):
@@ -162,6 +182,7 @@ class WrappedGetMessageStatsResult(BaseModel):
     longest_silence_start: datetime | None
     mention_count: int
     month_distribution: list[WrappedGetMessageStatsResultMonthDistribution]
+    top_reacted_messages: list[WrappedGetMessageStatsResultTopReactedMessages]
     total_count: int
     total_length: int
     total_words: int

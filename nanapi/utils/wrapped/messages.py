@@ -130,6 +130,18 @@ MSG_COUNT_TEMPLATES = [
     (MSG_THRESHOLD_VERY_HIGH, TEMPLATES_HIGH),
 ]
 
+# Top message's unique other reactors, non-bot authors with at least one reactor,
+# 2026-01 to 2026-11: N=51, P10=2, P25=3.5, P50=9, P75=12.5, P90=16
+COMMENTS_TOP_REACTIONS = [
+    (3.5, 'A few people found the react button. Try not to crash Discord. :YuiShrug:'),
+    (9, 'A handful of reactions? Someone almost pinned it. Almost. :oof:'),
+    (12.5, 'You made people pause their emoji spam. A historic moment. :think:'),
+    (16, 'The channel reacted. Time to demand your own role, obviously. :mitosmug:'),
+]
+COMMENT_TOP_REACTIONS_DEFAULT = (
+    'Server-famous now. Surely the mods are preparing your custom role as we speak. :hype:'
+)
+
 # Peak hour comments by time range (hour < threshold)
 COMMENTS_PEAK_HOUR = [
     (6, 'Sleep issues? 🌙'),
@@ -498,6 +510,44 @@ def _build_top_channels_embed(
     )
 
 
+def _build_top_reacted_messages_embed(
+    stats: WrappedGetMessageStatsResult,
+    year: int,
+) -> WrappedEmbed | None:
+    """Build a ranking of messages by the number of other users who reacted."""
+    if not stats.top_reacted_messages:
+        return None
+
+    lines: list[str] = []
+    for i, message in enumerate(stats.top_reacted_messages):
+        guild_id = message.guild_id or '@me'
+        url = f'https://discord.com/channels/{guild_id}/{message.channel_id}/{message.message_id}'
+        content = ' '.join(message.content.splitlines()).strip() or '*No text content*'
+        if len(content) > 600:
+            content = content[:599] + '…'
+        lines.append(
+            f'{get_medal(i)} [Jump to message]({url}) — '
+            f'**{message.reactor_count:,}** people\n> {content}'
+        )
+
+    top_count = stats.top_reacted_messages[0].reactor_count
+    comment = next(
+        (comment for threshold, comment in COMMENTS_TOP_REACTIONS if top_count < threshold),
+        COMMENT_TOP_REACTIONS_DEFAULT,
+    )
+    engagement = (
+        f'Your top message got reactions from **{top_count:,}** '
+        f'{"person" if top_count == 1 else "people"}. {comment}'
+    )
+
+    return WrappedEmbed(
+        title=f'💖 Most Reacted Messages in {year}',
+        description=f'{engagement}\n\n' + '\n\n'.join(lines),
+        color=COLOR_BLURPLE,
+        footer=get_wrapped_footer(year),
+    )
+
+
 def _build_longest_silence_embed(
     stats: WrappedGetMessageStatsResult,
     year: int,
@@ -636,6 +686,10 @@ def build_message_stats_embeds(
 
     # Main message count embed (always shown)
     embeds.append(_build_message_count_embed(stats, year, days_in_year))
+
+    top_reacted_embed = _build_top_reacted_messages_embed(stats, year)
+    if top_reacted_embed:
+        embeds.append(top_reacted_embed)
 
     # Detailed stats only for users with enough messages
     if stats.total_count >= MSG_THRESHOLD_MODERATE:

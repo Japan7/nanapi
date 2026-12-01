@@ -101,6 +101,18 @@ select {
       count := count(.elements)
     }
   ),
+  top_reacted_messages := (
+    select messages {
+      guild_id,
+      channel_id,
+      message_id,
+      content,
+      reactor_count := count(distinct (select .reactions filter .user_id != discord_id).user_id),
+    }
+    filter .reactor_count > 0
+    order by .reactor_count desc then .timestamp desc then .message_id
+    limit 5
+  ),
   channel_distribution := (
     with channel_groups := (
       group messages
