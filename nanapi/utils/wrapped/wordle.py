@@ -101,25 +101,25 @@ def build_wordle_stats_embeds(
     win_rate = (parsed.wins / parsed.games_played) * 100
 
     # Sarcastic comments based on stats
-    # 2025 data: N=15, P10=3.87, P25=4.11, P50=4.22, P75=4.44, P90=4.89
-    if parsed.avg_score <= 4.0 and parsed.games_played >= 10:
+    # 2026 data (2026-01 to 2026-11): N=13, P10=4.01, P25=4.16, P50=4.33, P75=4.60, P90=4.93
+    if parsed.avg_score <= 4.01 and parsed.games_played >= 10:
         comment = "You're a Wordle god. Bow down, mortals. 🏆"
-    elif parsed.avg_score <= 4.22:
+    elif parsed.avg_score <= 4.33:
         comment = 'Above average! Your vocabulary is... adequate. 📚'
-    elif parsed.avg_score <= 4.44:
+    elif parsed.avg_score <= 4.60:
         comment = 'Solidly mediocre. You are the median. 📊'
-    elif parsed.avg_score <= 4.89:
+    elif parsed.avg_score <= 4.93:
         comment = 'You get there eventually. Persistence is a virtue. 🐢'
     else:
         comment = 'Have you considered playing something easier? 😅'
 
-    # Crown thresholds based on 2025 data:
-    # N=17, P10=1, P25=5, P50=7, P75=9, P90=33
-    if parsed.crowns >= 33:
+    # Crown thresholds based on 2026 data (2026-01 to 2026-11):
+    # N=11, P10=4, P25=20, P50=40, P75=84, P90=100
+    if parsed.crowns >= 100:
         crown_comment = f'\n\n👑 **{parsed.crowns}** crowns — You dominated the group!'
-    elif parsed.crowns >= 9:
+    elif parsed.crowns >= 84:
         crown_comment = f'\n\n👑 **{parsed.crowns}** crowns — Competitive spirit!'
-    elif parsed.crowns >= 5:
+    elif parsed.crowns >= 40:
         crown_comment = f'\n\n👑 **{parsed.crowns}** crowns — Making your mark.'
     elif parsed.crowns >= 1:
         crown_comment = (

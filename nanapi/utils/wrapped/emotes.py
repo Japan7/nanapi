@@ -10,11 +10,11 @@ from nanapi.utils.wrapped.common import (
     pick_template,
 )
 
-# Thresholds for emote usage
-# 2025 data (excluding bot messages): N=42, P10=2, P25=13, P50=217, P75=1082, P90=1943
-EMOTE_THRESHOLD_LOW = 13  # ~P25
-EMOTE_THRESHOLD_MODERATE = 217  # ~P50
-EMOTE_THRESHOLD_HIGH = 1082  # ~P75
+# Thresholds for emote usage (2026-01 to 2026-11, excluding bot messages)
+# N=42, P10=2, P25=9, P50=129, P75=740, P90=1093
+EMOTE_THRESHOLD_LOW = 9  # ~P25
+EMOTE_THRESHOLD_MODERATE = 129  # ~P50
+EMOTE_THRESHOLD_HIGH = 740  # ~P75
 
 # Sarcastic comments for emote usage
 EMOTE_LURKER = [

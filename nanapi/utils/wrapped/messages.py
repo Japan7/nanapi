@@ -31,11 +31,11 @@ from nanapi.utils.wrapped.common import (
 WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-# Message count thresholds based on 2025 distribution analysis (excluding bot messages)
-# N=110, P10=1, P25=1, P50=8, P75=1053, P90=7620
-MSG_THRESHOLD_LOW = 8  # ~P50
-MSG_THRESHOLD_MODERATE = 1053  # ~P75
-MSG_THRESHOLD_VERY_HIGH = 7620  # ~P90
+# Message count thresholds (2026-01 to 2026-11, excluding bot messages)
+# N=82, P10=1, P25=2, P50=48, P75=1462, P90=5493
+MSG_THRESHOLD_LOW = 48  # ~P50
+MSG_THRESHOLD_MODERATE = 1462  # ~P75
+MSG_THRESHOLD_VERY_HIGH = 5493  # ~P90
 
 # Height comparisons for paper-stacked messages (count * 0.1mm)
 HEIGHT_COMPARISONS = [
@@ -558,8 +558,10 @@ def build_night_silence_embed(
     first_msg_time = _format_hour_minute(stats.avg_first_msg_hour)
 
     # Sarcastic comments based on sleep duration
-    # 2025 data: avg_first_msg_hour P10=4.9, P25=7.0, P50=9.5, P75=13.4, P90=14.6
-    # 2025 data: avg_last_msg_hour P10=15.8, P25=17.4, P50=18.7, P75=20.9, P90=21.8
+    # 2026 data (2026-01 to 2026-11): N=34
+    # avg_hours P10=9.6, P25=12.0, P50=14.0, P75=16.3, P90=18.0
+    # avg_first_msg_hour P10=6.4, P25=8.1, P50=9.0, P75=10.4, P90=11.2
+    # avg_last_msg_hour P10=16.7, P25=18.9, P50=19.3, P75=20.2, P90=21.0
     if avg_hours < 7:
         comment = "You're barely sleeping. Red Bull sponsor when? 🥫"
     elif avg_hours < 9:
@@ -574,27 +576,27 @@ def build_night_silence_embed(
         comment = 'You disappear for half the day. Touching grass confirmed. 🌳'
 
     # Comment on last message time
-    # 2025 data: avg_last_msg_hour P10=15.8, P25=17.4, P50=18.7, P75=20.9, P90=21.8
+    # 2026 data: avg_last_msg_hour P10=16.7, P25=18.9, P50=19.3, P75=20.2, P90=21.0
     if stats.avg_last_msg_hour >= 0 and stats.avg_last_msg_hour < 4:
         last_comment = 'Night owl? More like insomniac. 🦉'
-    elif stats.avg_last_msg_hour >= 21.8 or stats.avg_last_msg_hour < 0:
+    elif stats.avg_last_msg_hour >= 21.0 or stats.avg_last_msg_hour < 0:
         last_comment = 'Late night lurker. The night is your kingdom. 🌑'
-    elif stats.avg_last_msg_hour >= 18.7:
+    elif stats.avg_last_msg_hour >= 19.3:
         last_comment = 'Average bedtime. You blend in with the crowd. 🌃'
-    elif stats.avg_last_msg_hour >= 17.4:
+    elif stats.avg_last_msg_hour >= 18.9:
         last_comment = 'Early to bed? Grandma energy. 👵'
     else:
         last_comment = 'You clock out before dinner? Respect the boundaries. 🍽️'
 
     # Comment on first message time
-    # 2025 data: avg_first_msg_hour P10=4.9, P25=7.0, P50=9.5, P75=13.4, P90=14.6
-    if stats.avg_first_msg_hour < 4.9:
+    # 2026 data: avg_first_msg_hour P10=6.4, P25=8.1, P50=9.0, P75=10.4, P90=11.2
+    if stats.avg_first_msg_hour < 6.4:
         first_comment = "You don't sleep, do you? ☀️"
-    elif stats.avg_first_msg_hour < 7.0:
+    elif stats.avg_first_msg_hour < 8.1:
         first_comment = 'Early bird gets the... Discord notifications. 🐦'
-    elif stats.avg_first_msg_hour < 9.5:
+    elif stats.avg_first_msg_hour < 9.0:
         first_comment = 'A normal wake-up time. Boring but healthy. 🌅'
-    elif stats.avg_first_msg_hour < 13.4:
+    elif stats.avg_first_msg_hour < 10.4:
         first_comment = 'Late morning energy. Remote worker detected. 💻'
     else:
         first_comment = 'You wake up after noon? Respect the grind. 😎'

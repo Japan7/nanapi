@@ -56,15 +56,15 @@ def _build_main_events_embed(
     year: int,
 ) -> WrappedEmbed:
     """Build the main events statistics embed."""
-    # Event thresholds based on 2025 data:
-    # N=46, P10=2, P25=4, P50=9, P75=18, P90=50
-    if stats.total_events >= 50:
+    # Event thresholds based on 2026 data (2026-01 to 2026-11):
+    # N=34, P10=1, P25=1, P50=4, P75=12, P90=34
+    if stats.total_events >= 34:
         event_comment = "You're basically living at the Discord events! 🏠"
-    elif stats.total_events >= 18:
+    elif stats.total_events >= 12:
         event_comment = 'A true community pillar. Respect. 🫡'
-    elif stats.total_events >= 9:
-        event_comment = 'Solid attendance! You actually show up. 📅'
     elif stats.total_events >= 4:
+        event_comment = 'Solid attendance! You actually show up. 📅'
+    elif stats.total_events >= 2:
         event_comment = 'You poke your head in occasionally. 👀'
     else:
         event_comment = 'A rare sighting indeed. 🦄'
@@ -79,13 +79,13 @@ def _build_main_events_embed(
             f'Total runtime: **{runtime_str}** of anime watched together.\n'
         )
 
-        # Runtime thresholds based on 2025 data:
-        # N=18, P10=35, P25=48, P50=228, P75=915, P90=1259
-        if stats.projection_runtime >= 1259:  # ~21 hours (P90)
+        # Runtime thresholds based on 2026 data (2026-01 to 2026-11):
+        # N=12, P10=53, P25=276, P50=1683, P75=4084, P90=8939
+        if stats.projection_runtime >= 8939:  # ~149 hours (P90)
             projection_section += "\nThat's a lot of couch time. Your back okay? 🛋️"
-        elif stats.projection_runtime >= 915:  # ~15 hours (P75)
+        elif stats.projection_runtime >= 4084:  # ~68 hours (P75)
             projection_section += '\nA dedicated projection enjoyer! 🍿'
-        elif stats.projection_runtime >= 228:  # ~4 hours (P50)
+        elif stats.projection_runtime >= 1683:  # ~28 hours (P50)
             projection_section += '\nA healthy amount of group watching! 📺'
 
     description = (
@@ -114,13 +114,13 @@ def _build_bffs_embed(
         # Use Discord mention format
         bff_lines.append(f'{medal} <@{bff.discord_id}> — **{bff.count}** events together')
 
-    # BFF thresholds based on 2025 data:
-    # P50=7, P75=13, P90=35
-    if stats.top_bffs and stats.top_bffs[0].count >= 35:
+    # BFF thresholds based on 2026 data (2026-01 to 2026-11):
+    # N=34, P50=3, P75=11, P90=31
+    if stats.top_bffs and stats.top_bffs[0].count >= 31:
         comment = '\nYou are basically inseparable. Get a room (or a watch party). 💕'
-    elif stats.top_bffs and stats.top_bffs[0].count >= 13:
+    elif stats.top_bffs and stats.top_bffs[0].count >= 11:
         comment = '\nA strong friendship forged in Discord events! 🤝'
-    elif stats.top_bffs and stats.top_bffs[0].count >= 7:
+    elif stats.top_bffs and stats.top_bffs[0].count >= 3:
         comment = '\nYou have solid event buddies! 👯'
     else:
         comment = '\nYour event crew is forming! 🌱'

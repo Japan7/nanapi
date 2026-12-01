@@ -105,27 +105,27 @@ def build_drop_stats_embeds(
     _, dist_lines, sa_rate = build_rank_distribution(stats.ranks, get_value=lambda r: r.value)
 
     # Sarcastic comment based on luck
-    # 2025 data: N=24, P10=13.6%, P25=16.7%, P50=18.6%, P75=21.7%, P90=24.4%
-    if sa_rate >= 24:
+    # 2026 data (2026-01 to 2026-11): N=33, P10=8.8%, P25=11.1%, P50=19.4%, P75=24.0%, P90=26.7%
+    if sa_rate >= 27:
         luck_comment = 'Golden banana collector! The jungle gods favor you. 🍌'
-    elif sa_rate >= 22:
+    elif sa_rate >= 24:
         luck_comment = 'Lucky monkey! Found some good bananas. 🐒'
-    elif sa_rate >= 17:
+    elif sa_rate >= 19:
         luck_comment = 'Average monkey luck. Keep climbing. 🌴'
-    elif sa_rate >= 14:
+    elif sa_rate >= 11:
         luck_comment = 'The banana tree was mostly empty for you. 🥀'
     else:
         luck_comment = 'Monkey see, monkey get nothing good. 💀'
 
     # Comment on number of drops
-    # 2025 data: N=27, P10=6, P25=23, P50=72, P75=140, P90=170
-    if stats.total_drops >= 170:
+    # 2026 data (2026-01 to 2026-11): N=33, P10=7, P25=12, P50=54, P75=76, P90=95
+    if stats.total_drops >= 95:
         drops_comment = 'Alpha monkey of the jungle! 🦍'
-    elif stats.total_drops >= 140:
+    elif stats.total_drops >= 76:
         drops_comment = 'Hardworking monkey! 🐒'
-    elif stats.total_drops >= 23:
+    elif stats.total_drops >= 12:
         drops_comment = ''  # Average, no comment
-    elif stats.total_drops >= 6:
+    elif stats.total_drops >= 7:
         drops_comment = 'Part-time monkey. 🙈'
     else:
         drops_comment = 'Sleepy monkey this year. 💤'
@@ -173,14 +173,14 @@ def build_roll_stats_embeds(
     moecoins_str = f'{stats.total_moecoins:,}'.replace(',', ' ')
 
     # Comment on moecoins spent
-    # 2025 data: N=28, P10=600, P25=3975, P50=10425, P75=18819, P90=23325
-    if stats.total_moecoins >= 23000:
+    # 2026 data (2026-01 to 2026-11): N=25, P10=2115, P25=9069, P50=12525, P75=17900, P90=19440
+    if stats.total_moecoins >= 19400:
         moecoins_comment = 'Whale monkey! 🐋'
-    elif stats.total_moecoins >= 18000:
+    elif stats.total_moecoins >= 17900:
         moecoins_comment = 'Big spender! 💸'
-    elif stats.total_moecoins >= 4000:
+    elif stats.total_moecoins >= 9000:
         moecoins_comment = ''  # Average, no comment
-    elif stats.total_moecoins >= 600:
+    elif stats.total_moecoins >= 2100:
         moecoins_comment = 'Frugal monkey. 🐒'
     else:
         moecoins_comment = 'Saving those bananas! 🍌'
@@ -276,27 +276,27 @@ def build_wasabi_stats_embeds(
     total_chars = sum(rank_counts.values())
 
     # Comment on success rate
-    # 2025 data: N=25, P10=33%, P25=40%, P50=46%, P75=58%, P90=72%
+    # 2026 data (2026-01 to 2026-11): N=29, P10=36.4%, P25=40.0%, P50=50.0%, P75=54.5%, P90=72.4%
     if success_rate >= 72:
         rate_comment = 'Wasabi master! 🥷'
-    elif success_rate >= 58:
+    elif success_rate >= 55:
         rate_comment = 'Hot streak! 🔥'
     elif success_rate >= 40:
         rate_comment = ''  # Average, no comment
-    elif success_rate >= 33:
+    elif success_rate >= 36:
         rate_comment = 'The wasabi gods are not with you. 🥀'
     else:
         rate_comment = 'Maybe try touching grass? 🌿'
 
     # Comment on wasabi count
-    # 2025 data: N=27, P10=3, P25=5, P50=11, P75=27, P90=37
-    if messages.total_wasabi >= 37:
+    # 2026 data (2026-01 to 2026-11): N=29, P10=2, P25=7, P50=11, P75=15, P90=21
+    if messages.total_wasabi >= 21:
         count_comment = 'Wasabi addict! 🌶️'
-    elif messages.total_wasabi >= 27:
+    elif messages.total_wasabi >= 15:
         count_comment = 'Spicy monkey! 🐒'
-    elif messages.total_wasabi >= 5:
+    elif messages.total_wasabi >= 7:
         count_comment = ''  # Average, no comment
-    elif messages.total_wasabi >= 3:
+    elif messages.total_wasabi >= 2:
         count_comment = 'Casual wasabi enjoyer. 😌'
     else:
         count_comment = 'One-time wasabi taster. 👀'
@@ -339,12 +339,12 @@ def build_reroll_stats_embeds(
     )
 
     # Comment on reroll count
-    # 2025 data: N=20, P10=2, P25=6, P50=17, P75=59, P90=193
-    if stats.total_rerolls >= 193:
+    # 2026 data (2026-01 to 2026-11): N=18, P10=1, P25=3, P50=4, P75=14, P90=43
+    if stats.total_rerolls >= 43:
         count_comment = 'Reroll addict! 🎰'
-    elif stats.total_rerolls >= 59:
+    elif stats.total_rerolls >= 14:
         count_comment = 'Active reroller! 🔄'
-    elif stats.total_rerolls >= 6:
+    elif stats.total_rerolls >= 3:
         count_comment = ''  # Average, no comment
     else:
         count_comment = 'Keeping your waifus. 🥰'
@@ -401,12 +401,12 @@ def build_trade_stats_embeds(
     balance = stats.total_offered - stats.total_received
 
     # Comment on trade count
-    # 2025 data: N=50, P10=1, P25=2, P50=24, P75=122, P90=385
-    if stats.total_trades >= 385:
+    # 2026 data (2026-01 to 2026-11): N=40, P10=1, P25=11, P50=40, P75=60, P90=119
+    if stats.total_trades >= 119:
         count_comment = 'Trade machine! 🏭'
-    elif stats.total_trades >= 122:
+    elif stats.total_trades >= 60:
         count_comment = 'Active trader! 🤝'
-    elif stats.total_trades >= 2:
+    elif stats.total_trades >= 11:
         count_comment = ''
     else:
         count_comment = 'Lonely trader. 😢'
@@ -468,10 +468,10 @@ def build_conditional_stats_embeds(
     success_rate = (success_count / stats.total * 100) if stats.total > 0 else 0
 
     # Comment on count
-    # 2025 data: N=27, P10=2, P25=6, P50=14, P75=34, P90=54
-    if stats.total >= 54:
+    # 2026 data (2026-01 to 2026-11): N=34, P10=2, P25=6, P50=14, P75=19, P90=27
+    if stats.total >= 27:
         count_comment = 'Active chatter! 💬'
-    elif stats.total >= 34:
+    elif stats.total >= 19:
         count_comment = 'Conditional enjoyer! 🎉'
     elif stats.total >= 6:
         count_comment = ''  # Average, no comment
@@ -481,14 +481,14 @@ def build_conditional_stats_embeds(
     drop_line = format_with_comment(f'You received **{stats.total}** conditionals!', count_comment)
 
     # Comment on success rate
-    # 2025 data: N=24, P10=85%, P25=93%, P50=97%, P75=100%, P90=100%
+    # 2026 data (2026-01 to 2026-11): N=34, P10=85.6%, P25=88.0%, P50=97.8%, P75=100.0%, P90=100.0%
     if success_rate >= 100:
         rate_comment = 'Perfect! 🎯'
-    elif success_rate >= 97:
+    elif success_rate >= 98:
         rate_comment = 'Almost perfect! ✨'
-    elif success_rate >= 93:
+    elif success_rate >= 88:
         rate_comment = ''  # Average, no comment
-    elif success_rate >= 85:
+    elif success_rate >= 86:
         rate_comment = 'A few misses... 😢'
     else:
         rate_comment = 'Damn it. 💀'
@@ -525,8 +525,8 @@ def build_free_stats_embeds(
     total_chars = sum(rank_counts.values())
 
     # Comment on total free drops
-    # 2025 data: N=34, P10=1, P25=2, P50=10, P75=18, P90=45
-    if total_rolls >= 45:
+    # 2026 data (2026-01 to 2026-11): N=32, P10=1, P25=2, P50=3, P75=18, P90=34
+    if total_rolls >= 34:
         count_comment = 'Event hunter! 🎯'
     elif total_rolls >= 18:
         count_comment = 'Active participant! 🎉'

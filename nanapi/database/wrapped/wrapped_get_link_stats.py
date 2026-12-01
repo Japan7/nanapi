@@ -57,7 +57,7 @@ select {
   ),
   # Instagram
   instagram_count := count(
-    link_messages filter re_test('https?://(www\\.)?(instagram\\.com|kkinstagram\\.com|ddinstagram\\.com)', .content)
+    link_messages filter re_test('https?://(www\\.)?(instagram\\.com|kkinstagram\\.com|oginstagram\\.com|ddinstagram\\.com)', .content)
   ),
   # Wikipedia
   wikipedia_count := count(
