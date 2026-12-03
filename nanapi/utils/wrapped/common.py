@@ -184,6 +184,10 @@ def get_wrapped_footer(year: int) -> str:
     return f'Your {year} Wrapped'
 
 
+def get_year_image(year: int) -> str:
+    return f'https://hikari.butaishoujo.moe/wrapped/wrapped{year}.png'
+
+
 def format_rate_line(
     label: str,
     rate: float,
