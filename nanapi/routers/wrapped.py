@@ -8,7 +8,7 @@ from nanapi.models.wrapped import WrappedEmbed, WrappedResponse
 from nanapi.settings import TZ
 from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
 from nanapi.utils.wrapped.commands import get_command_stats_embeds
-from nanapi.utils.wrapped.common import COLOR_BLURPLE, get_wrapped_footer
+from nanapi.utils.wrapped.common import COLOR_BLURPLE, get_wrapped_footer, get_year_image
 from nanapi.utils.wrapped.emotes import get_emote_stats_embeds
 from nanapi.utils.wrapped.events import get_event_stats_embeds
 from nanapi.utils.wrapped.links import get_link_stats_embeds
@@ -53,7 +53,7 @@ async def get_wrapped(
         ),
         color=COLOR_BLURPLE,
         footer=get_wrapped_footer(year),
-        image_url='https://hikari.butaishoujo.moe/wrapped/wrapped2025.png',
+        image_url=get_year_image(year),
     )
     embeds.insert(0, welcome_embed)
 
