@@ -1,9 +1,12 @@
+import random
+
 from gel import AsyncIOClient
 
 from nanapi.database.wrapped.wrapped_get_emote_stats import wrapped_get_emote_stats
 from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
 from nanapi.utils.wrapped.common import (
     COLOR_YELLOW,
+    format_reaction_emoji,
     get_medal,
     get_wrapped_footer,
     get_year_bounds,
@@ -64,7 +67,14 @@ def build_emote_stats_embeds(
     template = pick_template(total_count, EMOTE_THRESHOLDS, EMOTE_VERY_HIGH)
     description = template.format(count=total_count)
 
-    fields: list[WrappedEmbedField] = []
+    fields: list[WrappedEmbedField] = [
+        WrappedEmbedField(
+            name='ℹ️ Note',
+            value='Only custom emotes written in your messages are counted here. '
+            'Reactions you added are shown in the next embeds.',
+            inline=False,
+        )
+    ]
 
     # Add top emotes field
     if top_emotes:
@@ -110,6 +120,67 @@ def build_emote_stats_embeds(
     ]
 
 
+# Sarcastic comments for the top reacted-to user
+REACT_TARGET_COMMENTS = [
+    "**{mention}**'s biggest fan. They don't know you exist, do they?",
+    "You keep **{mention}**'s notifications warm. True public service.",
+    'At this point **{mention}** should pay you rent.',
+    '**{mention}** posts, you react. A beautiful, one-sided partnership.',
+    "Have you considered telling **{mention}** you're their fan? Offline?",
+]
+
+
+def _build_reaction_embeds(
+    reaction_counts: list[tuple[str, int]],
+    top_reacted_authors: list[tuple[str, int]],
+    year: int,
+) -> list[WrappedEmbed]:
+    """Build embeds for reactions the user gave."""
+    embeds: list[WrappedEmbed] = []
+
+    if reaction_counts:
+        top_lines: list[str] = []
+        for i, (emoji_key, count) in enumerate(reaction_counts[:5]):
+            medal = get_medal(i)
+            top_lines.append(f'{medal} {format_reaction_emoji(emoji_key)} × **{count}**')
+
+        total = sum(count for _, count in reaction_counts)
+        embeds.append(
+            WrappedEmbed(
+                title=f'👍 Most Used Reactions in {year}',
+                description=(
+                    f'You reacted **{total:,}** times. '
+                    'Your favorite reaction emojis:\n\n' + '\n'.join(top_lines)
+                ),
+                color=COLOR_YELLOW,
+                footer=get_wrapped_footer(year),
+            )
+        )
+
+    if top_reacted_authors:
+        lines: list[str] = []
+        for i, (author_id, count) in enumerate(top_reacted_authors):
+            medal = get_medal(i)
+            lines.append(f'{medal} <@{author_id}> — **{count:,}** reactions')
+
+        top_mention = f'<@{top_reacted_authors[0][0]}>'
+        comment = random.choice(REACT_TARGET_COMMENTS).format(mention=top_mention)
+        embeds.append(
+            WrappedEmbed(
+                title=f'💖 Who You Reacted To in {year}',
+                description=(
+                    'The people whose messages you reacted to the most:\n\n'
+                    + '\n'.join(lines)
+                    + f'\n\n{comment}'
+                ),
+                color=COLOR_YELLOW,
+                footer=get_wrapped_footer(year),
+            )
+        )
+
+    return embeds
+
+
 async def get_emote_stats_embeds(
     edgedb: AsyncIOClient,
     discord_id: str,
@@ -131,4 +202,13 @@ async def get_emote_stats_embeds(
         sorted_emotes = sorted(stats.emote_counts, key=lambda e: e.count, reverse=True)
         top_emotes = [(e.name, e.count) for e in sorted_emotes[:5]]
 
-    return build_emote_stats_embeds(stats.total_emote_count, top_emotes, year)
+    reaction_counts = sorted(
+        ((r.name, r.count) for r in stats.reaction_counts),
+        key=lambda rc: rc[1],
+        reverse=True,
+    )
+    top_reacted_authors = [(a.discord_id, a.count) for a in stats.top_reacted_authors]
+
+    embeds = build_emote_stats_embeds(stats.total_emote_count, top_emotes, year)
+    embeds.extend(_build_reaction_embeds(reaction_counts, top_reacted_authors, year))
+    return embeds

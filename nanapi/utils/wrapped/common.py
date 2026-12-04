@@ -194,6 +194,22 @@ def get_wrapped_footer(year: int) -> str:
     return f'Your {year} Wrapped'
 
 
+def format_reaction_emoji(emoji_key: str) -> str:
+    """Format a reaction emoji key as a Discord emoji markup.
+
+    Args:
+        emoji_key: Reaction emoji key (unicode name for standard emoji,
+                   "name:emoji_id" for custom emotes)
+
+    Returns:
+        Discord emoji markup (e.g. "<:name:id>" or the unicode name itself)
+    """
+    if ':' in emoji_key:
+        name, emoji_id = emoji_key.split(':', 1)
+        return f'<:{name}:{emoji_id}>'
+    return emoji_key
+
+
 def get_year_image(year: int) -> str:
     return f'https://hikari.butaishoujo.moe/wrapped/wrapped{year}.png'
 
