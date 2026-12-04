@@ -14,7 +14,9 @@ from nanapi.database.wrapped.wrapped_get_night_silence_stats import (
 from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
 from nanapi.utils.wrapped.common import (
     COLOR_BLURPLE,
+    WRAPPED_END_MONTH,
     format_bar_graph,
+    get_days_in_year,
     get_hours_in_year,
     get_medal,
     get_timezone_name,
@@ -381,14 +383,15 @@ def _build_peak_months_embed(
     # Build lookup dict from month -> count
     month_counts = {m.month: m.count for m in stats.month_distribution}
 
-    # Fill in all 12 months (EdgeDB month: 1=January, ..., 12=December)
-    data = [(MONTH_NAMES[m - 1], month_counts.get(m, 0)) for m in range(1, 13)]
+    # Fill in the wrapped months (EdgeDB month: 1=January, ..., 12=December)
+    months = range(1, WRAPPED_END_MONTH + 1)
+    data = [(MONTH_NAMES[m - 1], month_counts.get(m, 0)) for m in months]
     max_count = max(count for _, count in data)
 
     if max_count == 0:
         return None
 
-    peak_month = max(range(1, 13), key=lambda m: month_counts.get(m, 0))
+    peak_month = max(months, key=lambda m: month_counts.get(m, 0))
     bar_graph = format_bar_graph(data, max_count)
     comment = COMMENTS_PEAK_MONTH[peak_month - 1]
 
@@ -679,7 +682,7 @@ def build_message_stats_embeds(
     year: int,
 ) -> list[WrappedEmbed]:
     """Build all message statistics embeds for a user's yearly wrapped."""
-    days_in_year = 366 if year % 4 == 0 else 365
+    days_in_year = get_days_in_year(year)
     hours_in_year = get_hours_in_year(year)
 
     embeds: list[WrappedEmbed] = []

@@ -53,28 +53,38 @@ def get_timezone_name() -> str:
     return str(TZ)
 
 
+# Wrapped aggregates January through November only, so that user stats are
+# compared against percentile thresholds computed over the same period.
+WRAPPED_END_MONTH = 11
+
+
 def get_year_bounds(year: int) -> tuple[datetime, datetime]:
-    """Get the start and end datetime for a year in the configured timezone."""
+    """Get the start and end datetime for a wrapped year in the configured timezone."""
     year_start = datetime(year, 1, 1, tzinfo=TZ)
-    year_end = datetime(year + 1, 1, 1, tzinfo=TZ)
+    year_end = datetime(year, WRAPPED_END_MONTH + 1, 1, tzinfo=TZ)
     return year_start, year_end
 
 
+def get_days_in_year(year: int) -> int:
+    """Get the number of days covered by a wrapped year (January to November)."""
+    year_start, year_end = get_year_bounds(year)
+    return (year_end - year_start).days
+
+
 def get_hours_in_year(year: int) -> int:
-    """Get the number of hours elapsed in a year.
+    """Get the number of hours elapsed in a wrapped year.
 
     If the year is the current year, returns hours elapsed until now.
-    Otherwise returns total hours in the year.
+    Otherwise returns total hours in the period.
     """
-    year_start = datetime(year, 1, 1, tzinfo=TZ)
-    year_end = datetime(year + 1, 1, 1, tzinfo=TZ)
+    year_start, year_end = get_year_bounds(year)
     now = datetime.now(TZ)
 
     if now < year_end:
-        # Year not finished, use hours until now
+        # Period not finished, use hours until now
         elapsed = now - year_start
     else:
-        # Year finished, use total hours
+        # Period finished, use total hours
         elapsed = year_end - year_start
 
     return int(elapsed.total_seconds() // 3600)
