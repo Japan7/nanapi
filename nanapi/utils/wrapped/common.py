@@ -1,11 +1,9 @@
 import random
 from collections import Counter
 from datetime import datetime
-from typing import Callable, Iterable, TypeVar
+from typing import Callable, Iterable, cast, overload
 
 from nanapi.settings import TZ
-
-T = TypeVar('T')
 
 # Common embed colors
 COLOR_BLURPLE = 0x5865F2  # Discord blurple
@@ -134,7 +132,21 @@ def format_bar_graph(
     return '\n'.join(lines)
 
 
+@overload
 def build_rank_distribution(
+    ranks: Iterable[str],
+    get_value: None = None,
+) -> tuple[Counter[str], list[str], float]: ...
+
+
+@overload
+def build_rank_distribution[T](
+    ranks: Iterable[T],
+    get_value: Callable[[T], str],
+) -> tuple[Counter[str], list[str], float]: ...
+
+
+def build_rank_distribution[T](
     ranks: Iterable[T],
     get_value: Callable[[T], str] | None = None,
 ) -> tuple[Counter[str], list[str], float]:
@@ -154,7 +166,7 @@ def build_rank_distribution(
     if get_value is not None:
         rank_counts: Counter[str] = Counter(get_value(r) for r in ranks)
     else:
-        rank_counts = Counter(ranks)  # type: ignore[arg-type]
+        rank_counts = Counter(cast(Iterable[str], ranks))
 
     total = sum(rank_counts.values())
 

@@ -3,7 +3,7 @@ import io
 import logging
 import time
 from functools import singledispatch, wraps
-from typing import Callable, ParamSpec, TypedDict, TypeVar
+from typing import Callable, ParamSpec, Protocol, TypedDict, TypeVar
 
 import aiohttp
 import backoff
@@ -12,7 +12,12 @@ from yarl import URL
 from nanapi.settings import PRODUCER_TOKEN, PRODUCER_UPLOAD_ENDPOINT
 from nanapi.utils.clients import get_session
 
-conn_backoff = backoff.on_exception(
+
+class _BackoffDecorator(Protocol):
+    def __call__[F: Callable[..., object]](self, func: F, /) -> F: ...
+
+
+conn_backoff: _BackoffDecorator = backoff.on_exception(
     backoff.expo,
     (aiohttp.ClientConnectorError, aiohttp.ClientConnectionError, aiohttp.ContentTypeError),
     max_time=600,
@@ -24,11 +29,11 @@ def giveup(exception: Exception) -> bool:
     return 400 <= exception.status < 500
 
 
-response_backoff = backoff.on_exception(
+response_backoff: _BackoffDecorator = backoff.on_exception(
     backoff.expo, aiohttp.ClientResponseError, max_time=600, giveup=giveup
 )
 
-timeout_backoff = backoff.on_exception(
+timeout_backoff: _BackoffDecorator = backoff.on_exception(
     backoff.expo, aiohttp.ServerTimeoutError, max_time=300, max_tries=5
 )
 
@@ -98,7 +103,8 @@ def log_time(func: Callable[P, T]):
         if asyncio.iscoroutine(ret):
             ret = await ret
         end = time.monotonic()
-        logger.debug(f'{func.__name__} took {end - begin:.2f}s')
+        name = getattr(func, '__name__', type(func).__name__)
+        logger.debug(f'{name} took {end - begin:.2f}s')
         return ret
 
     return decorated
