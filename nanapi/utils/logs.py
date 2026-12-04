@@ -1,7 +1,7 @@
 lazy import asyncio
 lazy import sys
 lazy from collections.abc import Awaitable, Callable
-lazy from functools import cache
+lazy from functools import cache, wraps
 lazy from typing import Any
 
 lazy from discord_webhook import AsyncDiscordWebhook
@@ -128,6 +128,7 @@ async def webhook_post_error(error_msg: str, username: str = INSTANCE_NAME):
 
 
 def webhook_exceptions[**P, R](func: Callable[P, Awaitable[R]]) -> Callable[P, Awaitable[R]]:
+    @wraps(func)
     async def wrapper(*args: P.args, **kwargs: P.kwargs):
         try:
             return await func(*args, **kwargs)
@@ -137,7 +138,5 @@ def webhook_exceptions[**P, R](func: Callable[P, Awaitable[R]]) -> Callable[P, A
                 msg = f'{get_traceback_str(trace)}\n{func=}'
                 asyncio.create_task(webhook_post_error(msg, username=f'{INSTANCE_NAME} - Tasks'))
             raise
-
-    wrapper.__name__ = func.__name__
 
     return wrapper

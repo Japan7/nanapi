@@ -1,11 +1,9 @@
 lazy import random
 lazy from collections import Counter
 lazy from datetime import datetime
-lazy from typing import Callable, Iterable, TypeVar
+lazy from typing import Callable, Iterable, cast
 
 lazy from nanapi.settings import TZ
-
-T = TypeVar('T')
 
 # Common embed colors
 COLOR_BLURPLE = 0x5865F2  # Discord blurple
@@ -134,7 +132,7 @@ def format_bar_graph(
     return '\n'.join(lines)
 
 
-def build_rank_distribution(
+def build_rank_distribution[T](
     ranks: Iterable[T],
     get_value: Callable[[T], str] | None = None,
 ) -> tuple[Counter[str], list[str], float]:
@@ -154,7 +152,7 @@ def build_rank_distribution(
     if get_value is not None:
         rank_counts: Counter[str] = Counter(get_value(r) for r in ranks)
     else:
-        rank_counts = Counter(ranks)  # type: ignore[arg-type]
+        rank_counts: Counter[str] = Counter(cast(Iterable[str], ranks))
 
     total = sum(rank_counts.values())
 
