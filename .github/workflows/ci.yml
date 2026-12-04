@@ -23,7 +23,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.1
       - run: cp nanapi/example.local_settings.py nanapi/local_settings.py
-      - run: uv run --frozen pyright
+      - run: uv run --frozen ty check nanapi/
+        if: always()
       - run: uv run --frozen ruff check nanapi/
         if: always()
       - run: uv run --frozen ruff format --check --diff nanapi/

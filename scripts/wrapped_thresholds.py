@@ -330,7 +330,7 @@ async def compute_thresholds(year: int, end_month: int | None, client_username: 
         client_row = await client_get_by_username(client, username=client_username)
         if client_row is None:
             raise ValueError(f'Client with username {client_username!r} not found')
-        db = cast(gel.AsyncIOClient, client.with_globals(client_id=client_row.id))  # pyright: ignore[reportUnknownMemberType]
+        db = cast(gel.AsyncIOClient, client.with_globals(client_id=client_row.id))
 
         print(f'Wrapped thresholds for {range_label} (client={client_username})')
         print('=' * 88)
