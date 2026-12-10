@@ -276,7 +276,6 @@ class ALAPI:
                     logger.debug(f'ALAPI rate limit: reached, sleep for {self.reset_in:.2f}s')
                     await asyncio.sleep(self.reset_in)
 
-    @default_backoff
     async def __call__[T: BaseModel](
         self,
         json_data: dict[str, Any],
@@ -289,12 +288,17 @@ class ALAPI:
 
         logger.debug(f'ALAPI call: {model=}')
 
-        request = partial(
-            self._call,
-            json_query=json_query,
-            raise_rate_limit=raise_rate_limit,
-            timeout=timeout,
-            model=model,
+        # default backoff is set here because otherwise it messes
+        # with the signature off the function and the return type
+        # is not correctly deduced
+        request = default_backoff(
+            partial(
+                self._call,
+                json_query=json_query,
+                raise_rate_limit=raise_rate_limit,
+                timeout=timeout,
+                model=model,
+            )
         )
 
         if self.low_priority_thresh > 0:

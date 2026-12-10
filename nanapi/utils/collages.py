@@ -12,9 +12,9 @@ lazy from typing import Any, Callable, ClassVar, Self, Sequence, override
 lazy from uuid import UUID, uuid4
 
 lazy import aiohttp
-lazy import backoff
 lazy import numpy as np
 lazy import numpy.typing as npt
+lazy import tenacity
 lazy from async_lru import alru_cache
 lazy from PIL import Image, ImageEnhance, ImageFilter, ImageOps, UnidentifiedImageError
 
@@ -41,7 +41,10 @@ def load_img(buffer: bytes) -> Image.Image:
 
 
 @alru_cache(maxsize=2048)
-@backoff.on_exception(backoff.expo, (aiohttp.ServerTimeoutError, ValueError), max_time=600)
+@tenacity.retry(
+    wait=tenacity.wait_exponential(max=600),
+    retry=tenacity.retry_if_exception_type((aiohttp.ServerTimeoutError, ValueError)),
+)
 @default_backoff
 async def fetch_img(url: str) -> Image.Image:
     try:
