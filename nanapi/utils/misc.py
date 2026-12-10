@@ -6,39 +6,47 @@ from functools import singledispatch, wraps
 from typing import Callable, ParamSpec, Protocol, TypedDict, TypeVar
 
 import aiohttp
-import backoff
+import tenacity
 from yarl import URL
 
 from nanapi.settings import PRODUCER_TOKEN, PRODUCER_UPLOAD_ENDPOINT
 from nanapi.utils.clients import get_session
 
 
-class _BackoffDecorator(Protocol):
-    def __call__[F: Callable[..., object]](self, func: F, /) -> F: ...
-
-
-conn_backoff: _BackoffDecorator = backoff.on_exception(
-    backoff.expo,
-    (aiohttp.ClientConnectorError, aiohttp.ClientConnectionError, aiohttp.ContentTypeError),
-    max_time=600,
+conn_backoff = tenacity.retry(
+    wait=tenacity.wait_exponential(max=600),
+    retry=tenacity.retry_if_exception_type(
+        (
+            aiohttp.ClientConnectorError,
+            aiohttp.ClientConnectionError,
+            aiohttp.ContentTypeError,
+        )
+    ),
 )
 
 
-def giveup(exception: Exception) -> bool:
-    assert isinstance(exception, aiohttp.ClientResponseError)
-    return 400 <= exception.status < 500
+def client_exception_predicate(exception: BaseException) -> bool:
+    return isinstance(exception, aiohttp.ClientResponseError) and not (
+        400 <= exception.status < 500
+    )
 
 
-response_backoff: _BackoffDecorator = backoff.on_exception(
-    backoff.expo, aiohttp.ClientResponseError, max_time=600, giveup=giveup
+response_backoff = tenacity.retry(
+    wait=tenacity.wait_exponential(max=600),
+    retry=tenacity.retry_if_exception(client_exception_predicate),
 )
 
-timeout_backoff: _BackoffDecorator = backoff.on_exception(
-    backoff.expo, aiohttp.ServerTimeoutError, max_time=300, max_tries=5
+timeout_backoff = tenacity.retry(
+    wait=tenacity.wait_exponential(max=300),
+    retry=tenacity.retry_if_exception_type(aiohttp.ServerTimeoutError),
 )
 
 
-default_backoff = timeout_backoff(conn_backoff(response_backoff))
+default_backoff = tenacity.retry(
+    wait=tenacity.wait_exponential(max=300),
+    retry=tenacity.retry_if_exception_type(aiohttp.ServerTimeoutError)
+    | tenacity.retry_if_exception(client_exception_predicate),
+)
 
 
 class ProducerResponse(TypedDict):
