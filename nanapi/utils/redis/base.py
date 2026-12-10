@@ -1,8 +1,8 @@
+import json
 import logging
 from abc import ABC, abstractmethod
 from typing import Any, Generic, TypeVar
 
-import orjson
 from gel import AsyncIOExecutor
 
 from nanapi.database.redis.data_delete_by_key import data_delete_by_key
@@ -134,12 +134,8 @@ class BooleanValue(_IntegerValueMixin, BaseRedis[bool]):
 
 
 class JSONValue(BaseRedis[Any]):
-    def __init__(self, key: str, global_key: bool = False, **orjson_kwargs: Any):
-        super().__init__(key, global_key)
-        self.orjson_kwargs = orjson_kwargs
-
     def encode(self, value: Any) -> str:
-        return orjson.dumps(value, **self.orjson_kwargs).decode()
+        return json.dumps(value)
 
     def decode(self, value: str) -> Any:
-        return orjson.loads(value)
+        return json.loads(value)

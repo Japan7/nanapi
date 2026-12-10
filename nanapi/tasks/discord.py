@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import json
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -8,7 +9,6 @@ from urllib.parse import quote
 from uuid import UUID
 
 import aiohttp
-import orjson
 from gel import AsyncIOClient
 from pydantic import BaseModel
 from tqdm import tqdm
@@ -143,7 +143,7 @@ class DiscordClient:
                     )
                 else:
                     response.raise_for_status()
-                    return await response.json(loads=orjson.loads)
+                    return await response.json(loads=json.loads)
             await asyncio.sleep(retry_after)
 
     async def list_guild_channels(self, guild_id: str) -> list[ChannelData]:
@@ -280,8 +280,8 @@ async def flush_batch(
     if not batch_messages:
         return
     message_ids = [payload['message']['id'] for payload in batch_messages]
-    serialized_messages = [orjson.dumps(payload).decode() for payload in batch_messages]
-    serialized_noindexes = [orjson.dumps(payload).decode() for payload in batch_noindexes]
+    serialized_messages = [json.dumps(payload) for payload in batch_messages]
+    serialized_noindexes = [json.dumps(payload) for payload in batch_noindexes]
     async for tx in edgedb.transaction():
         async with tx:
             await reaction_bulk_delete_by_message_ids(tx, message_ids=message_ids)

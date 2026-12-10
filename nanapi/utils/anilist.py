@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import time
 from dataclasses import dataclass
@@ -7,7 +8,6 @@ from itertools import batched, chain, count
 from typing import Any, TypeVar, final, override
 
 import aiohttp
-import orjson
 from pydantic import BaseModel
 
 import nanapi.settings as settings
@@ -228,7 +228,7 @@ class ALAPI:
 
     async def _call[T: BaseModel](
         self,
-        json_query: bytes,
+        json_query: str,
         model: type[T],
         raise_rate_limit: bool = False,
         timeout: aiohttp.ClientTimeout | None = None,
@@ -259,7 +259,7 @@ class ALAPI:
 
                     try:
                         raw_resp = await resp.read()
-                        json_data: dict[str, Any] = orjson.loads(raw_resp)
+                        json_data: dict[str, Any] = json.loads(raw_resp)
                     except Exception:
                         logger.error(await resp.text())
                         raise
@@ -278,13 +278,13 @@ class ALAPI:
     @default_backoff
     async def __call__[T: BaseModel](
         self,
-        json: dict[str, Any],
+        json_data: dict[str, Any],
         *,
         model: type[T],
         raise_rate_limit: bool = False,
         timeout: aiohttp.ClientTimeout | None = None,
     ) -> T:
-        json_query = orjson.dumps(json)
+        json_query = json.dumps(json_data)
 
         logger.debug(f'ALAPI call: {model=}')
 

@@ -4,8 +4,6 @@ from typing import cast
 import aiohttp
 import gel
 import meilisearch_python_sdk
-import orjson
-from aiohttp.typedefs import JSONEncoder
 from meilisearch_python_sdk.json_handler import OrjsonHandler
 
 from nanapi.settings import EDGEDB_CONFIG, MEILISEARCH_CONFIG, MEILISEARCH_HOST_URL
@@ -33,8 +31,4 @@ def get_meilisearch() -> meilisearch_python_sdk.AsyncClient:
 @cache
 def get_session() -> aiohttp.ClientSession:
     timeout = aiohttp.ClientTimeout(total=30, connect=5, sock_connect=5)
-    # until they fix https://github.com/aio-libs/aiohttp/issues/5975
-    json_serialize: JSONEncoder = lambda d: orjson.dumps(
-        d, option=orjson.OPT_SERIALIZE_NUMPY
-    ).decode()
-    return aiohttp.ClientSession(timeout=timeout, json_serialize=json_serialize)
+    return aiohttp.ClientSession(timeout=timeout)

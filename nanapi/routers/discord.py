@@ -1,7 +1,7 @@
+import json
 import logging
 from typing import Annotated, Any
 
-import orjson
 from fastapi import Body, Depends, HTTPException, status
 from gel import AsyncIOClient
 from pydantic import BaseModel, Json
@@ -54,7 +54,7 @@ async def bulk_insert_messages(
     """Bulk create Discord messages."""
     return await message_bulk_insert(
         edgedb,
-        messages=[orjson.dumps(data).decode() for data in messages],
+        messages=[json.dumps(data) for data in messages],
     )
 
 
@@ -102,5 +102,5 @@ async def bulk_update_message_noindex(
 ):
     """Update indexation instructions for multiple Discord messages."""
     return await message_bulk_update_noindex(
-        edgedb, items=[orjson.dumps(item.model_dump()).decode() for item in body]
+        edgedb, items=[json.dumps(item.model_dump()) for item in body]
     )
