@@ -4,7 +4,6 @@ from typing import cast
 import aiohttp
 import gel
 import meilisearch_python_sdk
-from meilisearch_python_sdk.json_handler import OrjsonHandler
 
 from nanapi.settings import EDGEDB_CONFIG, MEILISEARCH_CONFIG, MEILISEARCH_HOST_URL
 
@@ -22,9 +21,7 @@ def _get_edgedb() -> gel.AsyncIOClient:
 
 
 def get_meilisearch() -> meilisearch_python_sdk.AsyncClient:
-    client = meilisearch_python_sdk.AsyncClient(
-        MEILISEARCH_HOST_URL, json_handler=OrjsonHandler(), **MEILISEARCH_CONFIG
-    )
+    client = meilisearch_python_sdk.AsyncClient(MEILISEARCH_HOST_URL, **MEILISEARCH_CONFIG)
     return client
 
 
