@@ -38,7 +38,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pyright==1.1.414",
+    "ty==1.1.0",
     "ruff==0.17.6",
     "uvicorn==0.56.0",
     "gel-pydantic-codegen==1.2.0",
@@ -48,11 +48,6 @@ dev = [
 
 [project.urls]
 homepage = "https://github.com/Japan7/nanapi"
-
-[tool.pyright]
-pythonVersion = "3.12"
-typeCheckingMode = "strict"
-reportMissingTypeStubs = false
 
 [tool.ruff]
 line-length = 99
@@ -93,7 +88,7 @@ ignore_unused = [
     "gel-pydantic-codegen",
     "fawltydeps",
     "ruff",
-    "pyright",
+    "ty",
     # for vscode debug (hypercorn --reload is not working)
     "uvicorn",
     # we have 1st party utils modules with the same name
