@@ -59,13 +59,6 @@ class WaicolleCollagePosition(StrEnum):
     RIGHT_OF = 'RIGHT_OF'
 
 
-class WaicolleWaifuStatus(StrEnum):
-    DEAD = 'DEAD'
-    RETIRED = 'RETIRED'
-    WAICOLLE = 'WAICOLLE'
-    WAIVENTURE = 'WAIVENTURE'
-
-
 class WaifuSelectByUserResultOwnerUser(BaseModel):
     discord_id: str
 
@@ -106,8 +99,6 @@ class WaifuSelectByUserResult(BaseModel):
     nanaed: bool
     original_owner: WaifuSelectByUserResultOriginalOwner | None
     owner: WaifuSelectByUserResultOwner
-    season: str | None
-    status: WaicolleWaifuStatus | None
     timestamp: datetime
     trade_locked: bool
 
