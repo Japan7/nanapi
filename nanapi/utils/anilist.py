@@ -1,26 +1,26 @@
-import asyncio
-import json
-import logging
-import time
-from dataclasses import dataclass
-from functools import partial
-from itertools import batched, chain, count
-from typing import Any, TypeVar, final, override
+lazy import asyncio
+lazy import json
+lazy import logging
+lazy import time
+lazy from dataclasses import dataclass
+lazy from functools import partial
+lazy from itertools import batched, chain, count
+lazy from typing import Any, TypeVar, final, override
 
 import aiohttp
-from pydantic import BaseModel
+lazy from pydantic import BaseModel
 
 import nanapi.settings as settings
-from nanapi.database.anilist.chara_merge_multiple import chara_merge_multiple
-from nanapi.database.anilist.chara_select_all_ids import chara_select_all_ids
-from nanapi.database.anilist.media_merge_multiple import media_merge_multiple
-from nanapi.database.anilist.media_select_all_ids import (
+lazy from nanapi.database.anilist.chara_merge_multiple import chara_merge_multiple
+lazy from nanapi.database.anilist.chara_select_all_ids import chara_select_all_ids
+lazy from nanapi.database.anilist.media_merge_multiple import media_merge_multiple
+lazy from nanapi.database.anilist.media_select_all_ids import (
     MediaSelectAllIdsResult,
     media_select_all_ids,
 )
-from nanapi.database.anilist.staff_merge_multiple import staff_merge_multiple
-from nanapi.database.anilist.staff_select_all_ids import staff_select_all_ids
-from nanapi.models.anilist import (
+lazy from nanapi.database.anilist.staff_merge_multiple import staff_merge_multiple
+lazy from nanapi.database.anilist.staff_select_all_ids import staff_select_all_ids
+lazy from nanapi.models.anilist import (
     ALBaseModel,
     ALCharacter,
     ALListEntry,
@@ -32,9 +32,9 @@ from nanapi.models.anilist import (
     MediaTag,
     MediaType,
 )
-from nanapi.settings import MAL_CLIENT_ID
-from nanapi.utils.clients import get_edgedb, get_session
-from nanapi.utils.misc import default_backoff
+lazy from nanapi.settings import MAL_CLIENT_ID
+lazy from nanapi.utils.clients import get_edgedb, get_session
+lazy from nanapi.utils.misc import default_backoff
 
 logger = logging.getLogger(__name__)
 

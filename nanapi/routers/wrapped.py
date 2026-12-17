@@ -1,21 +1,21 @@
-import asyncio
-from datetime import datetime
+lazy import asyncio
+lazy from datetime import datetime
 
-from fastapi import Depends, Query
-from gel import AsyncIOClient
+lazy from fastapi import Depends, Query
+lazy from gel import AsyncIOClient
 
-from nanapi.models.wrapped import WrappedEmbed, WrappedResponse
-from nanapi.settings import TZ
-from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
-from nanapi.utils.wrapped.commands import get_command_stats_embeds
-from nanapi.utils.wrapped.common import COLOR_BLURPLE, get_wrapped_footer, get_year_image
-from nanapi.utils.wrapped.emotes import get_emote_stats_embeds
-from nanapi.utils.wrapped.events import get_event_stats_embeds
-from nanapi.utils.wrapped.links import get_link_stats_embeds
-from nanapi.utils.wrapped.messages import get_message_stats_embeds
-from nanapi.utils.wrapped.waicolle import get_waicolle_stats_embeds
-from nanapi.utils.wrapped.wordle import get_wordle_stats_embeds
-from nanapi.utils.wrapped.words import get_words_stats_embeds
+lazy from nanapi.models.wrapped import WrappedEmbed, WrappedResponse
+lazy from nanapi.settings import TZ
+lazy from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
+lazy from nanapi.utils.wrapped.commands import get_command_stats_embeds
+lazy from nanapi.utils.wrapped.common import COLOR_BLURPLE, get_wrapped_footer, get_year_image
+lazy from nanapi.utils.wrapped.emotes import get_emote_stats_embeds
+lazy from nanapi.utils.wrapped.events import get_event_stats_embeds
+lazy from nanapi.utils.wrapped.links import get_link_stats_embeds
+lazy from nanapi.utils.wrapped.messages import get_message_stats_embeds
+lazy from nanapi.utils.wrapped.waicolle import get_waicolle_stats_embeds
+lazy from nanapi.utils.wrapped.wordle import get_wordle_stats_embeds
+lazy from nanapi.utils.wrapped.words import get_words_stats_embeds
 
 router = NanAPIRouter(prefix='/wrapped', tags=['wrapped'])
 

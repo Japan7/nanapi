@@ -1,16 +1,16 @@
-from datetime import timedelta
+lazy from datetime import timedelta
 
-from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
-from gel import ConstraintViolationError
+lazy from fastapi import Depends, HTTPException, status
+lazy from fastapi.security import OAuth2PasswordRequestForm
+lazy from gel import ConstraintViolationError
 
-from nanapi.database.default.client_get_by_username import ClientGetByUsernameResult
-from nanapi.database.default.client_insert import ClientInsertResult, client_insert
-from nanapi.models.client import LoginResponse, NewClientBody, WhoamiResponse
-from nanapi.settings import JWT_EXPIRE_MINUTES
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_current_client
-from nanapi.utils.security import authenticate_client, create_access_token, get_password_hash
+lazy from nanapi.database.default.client_get_by_username import ClientGetByUsernameResult
+lazy from nanapi.database.default.client_insert import ClientInsertResult, client_insert
+lazy from nanapi.models.client import LoginResponse, NewClientBody, WhoamiResponse
+lazy from nanapi.settings import JWT_EXPIRE_MINUTES
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_current_client
+lazy from nanapi.utils.security import authenticate_client, create_access_token, get_password_hash
 
 router = NanAPIRouter(prefix='/clients', tags=['client'])
 

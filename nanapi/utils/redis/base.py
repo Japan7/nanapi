@@ -1,16 +1,16 @@
-import json
-import logging
-from abc import ABC, abstractmethod
-from typing import Any, Generic, TypeVar
+lazy import json
+lazy import logging
+lazy from abc import ABC, abstractmethod
+lazy from typing import Any, Generic, TypeVar
 
-from gel import AsyncIOExecutor
+lazy from gel import AsyncIOExecutor
 
-from nanapi.database.redis.data_delete_by_key import data_delete_by_key
-from nanapi.database.redis.data_get_by_key import DataGetByKeyResult, data_get_by_key
-from nanapi.database.redis.data_merge import data_merge
-from nanapi.database.redis.data_select_key_ilike import data_select_key_ilike
-from nanapi.settings import INSTANCE_NAME
-from nanapi.utils.clients import get_edgedb
+lazy from nanapi.database.redis.data_delete_by_key import data_delete_by_key
+lazy from nanapi.database.redis.data_get_by_key import DataGetByKeyResult, data_get_by_key
+lazy from nanapi.database.redis.data_merge import data_merge
+lazy from nanapi.database.redis.data_select_key_ilike import data_select_key_ilike
+lazy from nanapi.settings import INSTANCE_NAME
+lazy from nanapi.utils.clients import get_edgedb
 
 logger = logging.getLogger(__name__)
 

@@ -1,15 +1,15 @@
-import re
-from collections import Counter
-from dataclasses import dataclass
+lazy import re
+lazy from collections import Counter
+lazy from dataclasses import dataclass
 
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_wordle_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_wordle_stats import (
     WrappedGetWordleStatsResult,
     wrapped_get_wordle_stats,
 )
-from nanapi.models.wrapped import WrappedEmbed
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.models.wrapped import WrappedEmbed
+lazy from nanapi.utils.wrapped.common import (
     COLOR_WORDLE,
     format_bar_graph,
     get_wrapped_footer,

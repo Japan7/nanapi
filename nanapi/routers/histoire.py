@@ -1,21 +1,24 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
-from gel.errors import ConstraintViolationError
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
+lazy from gel.errors import ConstraintViolationError
 
-from nanapi.database.histoire.histoire_delete_by_id import (
+lazy from nanapi.database.histoire.histoire_delete_by_id import (
     HistoireDeleteByIdResult,
     histoire_delete_by_id,
 )
-from nanapi.database.histoire.histoire_get_by_id import HistoireGetByIdResult, histoire_get_by_id
-from nanapi.database.histoire.histoire_insert import HistoireInsertResult, histoire_insert
-from nanapi.database.histoire.histoire_select_id_title import (
+lazy from nanapi.database.histoire.histoire_get_by_id import (
+    HistoireGetByIdResult,
+    histoire_get_by_id,
+)
+lazy from nanapi.database.histoire.histoire_insert import HistoireInsertResult, histoire_insert
+lazy from nanapi.database.histoire.histoire_select_id_title import (
     HistoireSelectIdTitleResult,
     histoire_select_id_title,
 )
-from nanapi.models.histoire import NewHistoireBody
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.models.histoire import NewHistoireBody
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/histoires', tags=['histoire'])
 

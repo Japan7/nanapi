@@ -1,30 +1,30 @@
-import json
-import logging
-from typing import Annotated, Any
+lazy import json
+lazy import logging
+lazy from typing import Annotated, Any
 
-from fastapi import Body, Depends, HTTPException, status
-from gel import AsyncIOClient
-from pydantic import BaseModel, Json
+lazy from fastapi import Body, Depends, HTTPException, status
+lazy from gel import AsyncIOClient
+lazy from pydantic import BaseModel, Json
 
-from nanapi.database.discord.message_bulk_delete import (
+lazy from nanapi.database.discord.message_bulk_delete import (
     MessageBulkDeleteResult,
     message_bulk_delete,
 )
-from nanapi.database.discord.message_bulk_insert import (
+lazy from nanapi.database.discord.message_bulk_insert import (
     MessageBulkInsertResult,
     message_bulk_insert,
 )
-from nanapi.database.discord.message_bulk_update_noindex import (
+lazy from nanapi.database.discord.message_bulk_update_noindex import (
     MessageBulkUpdateNoindexResult,
     message_bulk_update_noindex,
 )
-from nanapi.database.discord.message_merge import MessageMergeResult, message_merge
-from nanapi.database.discord.rag_query import rag_query
-from nanapi.models.discord import (
+lazy from nanapi.database.discord.message_merge import MessageMergeResult, message_merge
+lazy from nanapi.database.discord.rag_query import rag_query
+lazy from nanapi.models.discord import (
     BulkUpdateMessageNoindexBodyItem,
     MessagesRagResult,
 )
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 logger = logging.getLogger(__name__)
 

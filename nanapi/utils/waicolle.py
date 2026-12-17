@@ -1,41 +1,46 @@
-import abc
-import asyncio
-import logging
-import re
-from contextlib import suppress
-from datetime import date, datetime, timedelta
-from functools import partial
-from itertools import product
-from typing import Any, Callable, Coroutine, Self, cast
+lazy import abc
+lazy import asyncio
+lazy import logging
+lazy import re
+lazy from contextlib import suppress
+lazy from datetime import date, datetime, timedelta
+lazy from functools import partial
+lazy from itertools import product
+lazy from typing import Any, Callable, Coroutine, Self, cast
 
-import numpy as np
-import numpy.typing as npt
-from async_lru import alru_cache
-from gel import AsyncIOExecutor
+lazy import numpy as np
+lazy import numpy.typing as npt
+lazy from async_lru import alru_cache
+lazy from gel import AsyncIOExecutor
 
-from nanapi.database.anilist.anime_select_ids_upcoming import anime_select_ids_upcoming
-from nanapi.database.anilist.c_edge_select_filter_media import (
+lazy from nanapi.database.anilist.anime_select_ids_upcoming import anime_select_ids_upcoming
+lazy from nanapi.database.anilist.c_edge_select_filter_media import (
     CEdgeSelectFilterMediaResultCharacter,
 )
-from nanapi.database.anilist.c_edge_select_filter_staff import (
+lazy from nanapi.database.anilist.c_edge_select_filter_staff import (
     CEdgeSelectFilterStaffResultCharacter,
 )
-from nanapi.database.anilist.chara_select import CharaSelectResult
-from nanapi.database.anilist.media_select_ids_by_season import (
+lazy from nanapi.database.anilist.chara_select import CharaSelectResult
+lazy from nanapi.database.anilist.media_select_ids_by_season import (
     MEDIA_SELECT_IDS_BY_SEASON_SEASON,
     media_select_ids_by_season,
 )
-from nanapi.database.anilist.media_select_ids_by_tag import media_select_ids_by_tag
-from nanapi.database.anilist.media_select_top_h import media_select_top_h
-from nanapi.database.anilist.tag_select import tag_select
-from nanapi.database.waicolle.medias_pool import MediasPoolResult, medias_pool
-from nanapi.database.waicolle.user_pool import UserPoolResult, user_pool
-from nanapi.database.waicolle.waifu_edged import WaifuEdgedResultElements
-from nanapi.database.waicolle.waifu_select_by_user import WaifuSelectByUserResult
-from nanapi.models.waicolle import RANKS, A, B, C, D, E, Rank, S
-from nanapi.settings import TZ
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.redis.waicolle import daily_tag, user_daily_roll, user_weekly_roll, weekly_season
+lazy from nanapi.database.anilist.media_select_ids_by_tag import media_select_ids_by_tag
+lazy from nanapi.database.anilist.media_select_top_h import media_select_top_h
+lazy from nanapi.database.anilist.tag_select import tag_select
+lazy from nanapi.database.waicolle.medias_pool import MediasPoolResult, medias_pool
+lazy from nanapi.database.waicolle.user_pool import UserPoolResult, user_pool
+lazy from nanapi.database.waicolle.waifu_edged import WaifuEdgedResultElements
+lazy from nanapi.database.waicolle.waifu_select_by_user import WaifuSelectByUserResult
+lazy from nanapi.models.waicolle import RANKS, A, B, C, D, E, Rank, S
+lazy from nanapi.settings import TZ
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.redis.waicolle import (
+    daily_tag,
+    user_daily_roll,
+    user_weekly_roll,
+    weekly_season,
+)
 
 logger = logging.getLogger(__name__)
 

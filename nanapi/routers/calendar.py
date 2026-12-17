@@ -1,41 +1,50 @@
-from datetime import datetime
+lazy from datetime import datetime
 
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
 
-from nanapi.database.calendar.guild_event_delete import GuildEventDeleteResult, guild_event_delete
-from nanapi.database.calendar.guild_event_merge import GuildEventMergeResult, guild_event_merge
-from nanapi.database.calendar.guild_event_participant_add import (
+lazy from nanapi.database.calendar.guild_event_delete import (
+    GuildEventDeleteResult,
+    guild_event_delete,
+)
+lazy from nanapi.database.calendar.guild_event_merge import (
+    GuildEventMergeResult,
+    guild_event_merge,
+)
+lazy from nanapi.database.calendar.guild_event_participant_add import (
     GuildEventParticipantAddResult,
     guild_event_participant_add,
 )
-from nanapi.database.calendar.guild_event_participant_remove import (
+lazy from nanapi.database.calendar.guild_event_participant_remove import (
     GuildEventParticipantRemoveResult,
     guild_event_participant_remove,
 )
-from nanapi.database.calendar.guild_event_select import GuildEventSelectResult, guild_event_select
-from nanapi.database.calendar.user_calendar_delete import (
+lazy from nanapi.database.calendar.guild_event_select import (
+    GuildEventSelectResult,
+    guild_event_select,
+)
+lazy from nanapi.database.calendar.user_calendar_delete import (
     UserCalendarDeleteResult,
     user_calendar_delete,
 )
-from nanapi.database.calendar.user_calendar_merge import (
+lazy from nanapi.database.calendar.user_calendar_merge import (
     UserCalendarMergeResult,
     user_calendar_merge,
 )
-from nanapi.database.calendar.user_calendar_select import (
+lazy from nanapi.database.calendar.user_calendar_select import (
     UserCalendarSelectResult,
     user_calendar_select,
 )
-from nanapi.database.calendar.user_calendar_select_all import (
+lazy from nanapi.database.calendar.user_calendar_select_all import (
     UserCalendarSelectAllResult,
     user_calendar_select_all,
 )
-from nanapi.database.default.client_get_by_username import client_get_by_username
-from nanapi.models.calendar import UpsertGuildEventBody, UpsertUserCalendarBody
-from nanapi.models.common import ParticipantAddBody
-from nanapi.utils.calendar import ics_from_events
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.default.client_get_by_username import client_get_by_username
+lazy from nanapi.models.calendar import UpsertGuildEventBody, UpsertUserCalendarBody
+lazy from nanapi.models.common import ParticipantAddBody
+lazy from nanapi.utils.calendar import ics_from_events
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/calendar', tags=['calendar'])
 

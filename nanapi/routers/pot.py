@@ -1,10 +1,10 @@
-from fastapi import Depends, HTTPException, status
-from gel import AsyncIOClient
+lazy from fastapi import Depends, HTTPException, status
+lazy from gel import AsyncIOClient
 
-from nanapi.database.pot.pot_add import PotAddResult, pot_add
-from nanapi.database.pot.pot_get_by_user import PotGetByUserResult, pot_get_by_user
-from nanapi.models.pot import CollectPotBody
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.pot.pot_add import PotAddResult, pot_add
+lazy from nanapi.database.pot.pot_get_by_user import PotGetByUserResult, pot_get_by_user
+lazy from nanapi.models.pot import CollectPotBody
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/pots', tags=['pot'])
 

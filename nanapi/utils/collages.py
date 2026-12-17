@@ -1,32 +1,32 @@
-import asyncio
-import base64
-import io
-import logging
-import math
-from abc import ABC, abstractmethod
-from collections import defaultdict
-from dataclasses import dataclass
-from dataclasses import field as dc_field
-from importlib import resources
-from typing import Any, Callable, ClassVar, Self, Sequence, override
-from uuid import UUID, uuid4
+lazy import asyncio
+lazy import base64
+lazy import io
+lazy import logging
+lazy import math
+lazy from abc import ABC, abstractmethod
+lazy from collections import defaultdict
+lazy from dataclasses import dataclass
+lazy from dataclasses import field as dc_field
+lazy from importlib import resources
+lazy from typing import Any, Callable, ClassVar, Self, Sequence, override
+lazy from uuid import UUID, uuid4
 
-import aiohttp
-import backoff
-import numpy as np
-import numpy.typing as npt
-from async_lru import alru_cache
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps, UnidentifiedImageError
+lazy import aiohttp
+lazy import backoff
+lazy import numpy as np
+lazy import numpy.typing as npt
+lazy from async_lru import alru_cache
+lazy from PIL import Image, ImageEnhance, ImageFilter, ImageOps, UnidentifiedImageError
 
-import nanapi.resources
-from nanapi.database.anilist.chara_select import chara_select
-from nanapi.database.anilist.image_save import image_save
-from nanapi.database.anilist.image_select import image_select
-from nanapi.database.anilist.media_select import MediaSelectResult, media_select
-from nanapi.database.waicolle.waifu_insert import WaicolleCollagePosition
-from nanapi.utils.clients import get_edgedb, get_session
-from nanapi.utils.misc import default_backoff, to_producer
-from nanapi.utils.waicolle import CHARA_TYPES, RNG, WAIFU_TYPES
+lazy import nanapi.resources
+lazy from nanapi.database.anilist.chara_select import chara_select
+lazy from nanapi.database.anilist.image_save import image_save
+lazy from nanapi.database.anilist.image_select import image_select
+lazy from nanapi.database.anilist.media_select import MediaSelectResult, media_select
+lazy from nanapi.database.waicolle.waifu_insert import WaicolleCollagePosition
+lazy from nanapi.utils.clients import get_edgedb, get_session
+lazy from nanapi.utils.misc import default_backoff, to_producer
+lazy from nanapi.utils.waicolle import CHARA_TYPES, RNG, WAIFU_TYPES
 
 logger = logging.getLogger(__name__)
 

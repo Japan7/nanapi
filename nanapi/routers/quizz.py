@@ -1,26 +1,30 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
-from gel.errors import ConstraintViolationError
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
+lazy from gel.errors import ConstraintViolationError
 
-from nanapi.database.quizz.game_delete_by_message_id import (
+lazy from nanapi.database.quizz.game_delete_by_message_id import (
     GameDeleteByMessageIdResult,
     game_delete_by_message_id,
 )
-from nanapi.database.quizz.game_end import GameEndResult, game_end
-from nanapi.database.quizz.game_get_by_id import GameGetByIdResult, game_get_by_id
-from nanapi.database.quizz.game_get_current import GameGetCurrentResult, game_get_current
-from nanapi.database.quizz.game_get_last import GameGetLastResult, game_get_last
-from nanapi.database.quizz.game_new import GameNewResult, game_new
-from nanapi.database.quizz.game_select import GAME_SELECT_STATUS, GameSelectResult, game_select
-from nanapi.database.quizz.quizz_delete_by_id import QuizzDeleteByIdResult, quizz_delete_by_id
-from nanapi.database.quizz.quizz_get_by_id import QuizzGetByIdResult, quizz_get_by_id
-from nanapi.database.quizz.quizz_get_oldest import QuizzGetOldestResult, quizz_get_oldest
-from nanapi.database.quizz.quizz_insert import QuizzInsertResult, quizz_insert
-from nanapi.database.quizz.quizz_set_answer import QuizzSetAnswerResult, quizz_set_answer
-from nanapi.models.quizz import EndGameBody, NewGameBody, NewQuizzBody, SetQuizzAnswerBody
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.quizz.game_end import GameEndResult, game_end
+lazy from nanapi.database.quizz.game_get_by_id import GameGetByIdResult, game_get_by_id
+lazy from nanapi.database.quizz.game_get_current import GameGetCurrentResult, game_get_current
+lazy from nanapi.database.quizz.game_get_last import GameGetLastResult, game_get_last
+lazy from nanapi.database.quizz.game_new import GameNewResult, game_new
+lazy from nanapi.database.quizz.game_select import (
+    GAME_SELECT_STATUS,
+    GameSelectResult,
+    game_select,
+)
+lazy from nanapi.database.quizz.quizz_delete_by_id import QuizzDeleteByIdResult, quizz_delete_by_id
+lazy from nanapi.database.quizz.quizz_get_by_id import QuizzGetByIdResult, quizz_get_by_id
+lazy from nanapi.database.quizz.quizz_get_oldest import QuizzGetOldestResult, quizz_get_oldest
+lazy from nanapi.database.quizz.quizz_insert import QuizzInsertResult, quizz_insert
+lazy from nanapi.database.quizz.quizz_set_answer import QuizzSetAnswerResult, quizz_set_answer
+lazy from nanapi.models.quizz import EndGameBody, NewGameBody, NewQuizzBody, SetQuizzAnswerBody
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/quizz', tags=['quizz'])
 

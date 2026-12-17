@@ -1,18 +1,18 @@
-import asyncio
-from datetime import datetime, timedelta
+lazy import asyncio
+lazy from datetime import datetime, timedelta
 
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_message_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_message_stats import (
     WrappedGetMessageStatsResult,
     wrapped_get_message_stats,
 )
-from nanapi.database.wrapped.wrapped_get_night_silence_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_night_silence_stats import (
     WrappedGetNightSilenceStatsResult,
     wrapped_get_night_silence_stats,
 )
-from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
+lazy from nanapi.utils.wrapped.common import (
     COLOR_BLURPLE,
     WRAPPED_END_MONTH,
     format_bar_graph,

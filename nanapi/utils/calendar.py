@@ -1,8 +1,8 @@
-from icalendar import Calendar, Event, vCalAddress
+lazy from icalendar import Calendar, Event, vCalAddress
 
-from nanapi.database.calendar.guild_event_select import GuildEventSelectResult
-from nanapi.database.calendar.user_calendar_select import UserCalendarSelectResult
-from nanapi.utils.clients import get_session
+lazy from nanapi.database.calendar.guild_event_select import GuildEventSelectResult
+lazy from nanapi.database.calendar.user_calendar_select import UserCalendarSelectResult
+lazy from nanapi.utils.clients import get_session
 
 
 async def ics_from_events(

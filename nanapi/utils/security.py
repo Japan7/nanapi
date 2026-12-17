@@ -1,24 +1,24 @@
-import secrets
-from datetime import UTC, datetime, timedelta
-from typing import Any
+lazy import secrets
+lazy from datetime import UTC, datetime, timedelta
+lazy from typing import Any
 
-import bcrypt
-import jwt
-from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBasic, HTTPBasicCredentials, OAuth2PasswordBearer
-from pydantic import BaseModel
+lazy import bcrypt
+lazy import jwt
+lazy from fastapi import Depends, HTTPException, status
+lazy from fastapi.security import HTTPBasic, HTTPBasicCredentials, OAuth2PasswordBearer
+lazy from pydantic import BaseModel
 
-from nanapi.database.default.client_get_by_username import (
+lazy from nanapi.database.default.client_get_by_username import (
     ClientGetByUsernameResult,
     client_get_by_username,
 )
-from nanapi.settings import (
+lazy from nanapi.settings import (
     JAPAN7_BASIC_AUTH_PASSWORD,
     JAPAN7_BASIC_AUTH_USERNAME,
     JWT_ALGORITHM,
     JWT_SECRET_KEY,
 )
-from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.clients import get_edgedb
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:

@@ -1,11 +1,11 @@
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_command_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_command_stats import (
     WrappedGetCommandStatsResult,
     wrapped_get_command_stats,
 )
-from nanapi.models.wrapped import WrappedEmbed
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.models.wrapped import WrappedEmbed
+lazy from nanapi.utils.wrapped.common import (
     COLOR_BLURPLE,
     get_medal,
     get_wrapped_footer,

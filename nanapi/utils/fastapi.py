@@ -1,23 +1,23 @@
-from functools import cache, cached_property
-from typing import Annotated, Any, Self, cast, override
-from uuid import UUID
+lazy from functools import cache, cached_property
+lazy from typing import Annotated, Any, Self, cast, override
+lazy from uuid import UUID
 
-import gel
-import jwt
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Security, status
-from fastapi.responses import HTMLResponse
-from fastapi.security import HTTPBasicCredentials
-from pydantic import BaseModel
-from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
-from starlette.requests import Request
+lazy import gel
+lazy import jwt
+lazy from fastapi import APIRouter, Depends, FastAPI, HTTPException, Security, status
+lazy from fastapi.responses import HTMLResponse
+lazy from fastapi.security import HTTPBasicCredentials
+lazy from pydantic import BaseModel
+lazy from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
+lazy from starlette.requests import Request
 
-from nanapi.database.default.client_get_by_username import (
+lazy from nanapi.database.default.client_get_by_username import (
     ClientGetByUsernameResult,
     client_get_by_username,
 )
-from nanapi.settings import JWT_ALGORITHM, JWT_SECRET_KEY, PROFILING
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.security import (
+lazy from nanapi.settings import JWT_ALGORITHM, JWT_SECRET_KEY, PROFILING
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.security import (
     HTTP_BASIC_AUTH,
     OAUTH2_BEARER_AUTH,
     authenticate_client,

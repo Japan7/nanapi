@@ -1,21 +1,23 @@
-from fastapi import HTTPException, status
+lazy from fastapi import HTTPException, status
 
-from nanapi.database.user.profile_get_by_discord_id import profile_get_by_discord_id
-from nanapi.database.user.profile_merge_select import profile_merge_select
-from nanapi.database.user.profile_select_filter_discord_id import profile_select_filter_discord_id
-from nanapi.database.user.profile_select_ilike import profile_select_ilike
-from nanapi.database.user.user_bulk_merge import UserBulkMergeResult, user_bulk_merge
-from nanapi.database.user.user_select import UserSelectResult, user_select
-from nanapi.database.user.user_upsert import UserUpsertResult, user_upsert
-from nanapi.models.user import (
+lazy from nanapi.database.user.profile_get_by_discord_id import profile_get_by_discord_id
+lazy from nanapi.database.user.profile_merge_select import profile_merge_select
+lazy from nanapi.database.user.profile_select_filter_discord_id import (
+    profile_select_filter_discord_id,
+)
+lazy from nanapi.database.user.profile_select_ilike import profile_select_ilike
+lazy from nanapi.database.user.user_bulk_merge import UserBulkMergeResult, user_bulk_merge
+lazy from nanapi.database.user.user_select import UserSelectResult, user_select
+lazy from nanapi.database.user.user_upsert import UserUpsertResult, user_upsert
+lazy from nanapi.models.user import (
     ProfileSearchBody,
     ProfileSearchResult,
     UpsertDiscordAccountBodyItem,
     UpsertProfileBody,
     UpsertUser,
 )
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter
 
 router = NanAPIRouter(prefix='/user', tags=['user'])
 

@@ -1,16 +1,19 @@
-from typing import Annotated, Any
+lazy from typing import Annotated, Any
 
-from fastapi import Body, Depends
-from gel import AsyncIOClient
-from pydantic import Json
+lazy from fastapi import Body, Depends
+lazy from gel import AsyncIOClient
+lazy from pydantic import Json
 
-from nanapi.database.amq.account_merge import AccountMergeResult, account_merge
-from nanapi.database.amq.account_select import AccountSelectResult, account_select
-from nanapi.database.amq.settings_merge import SettingsMergeResult, settings_merge
-from nanapi.database.amq.settings_select_all import SettingsSelectAllResult, settings_select_all
-from nanapi.models.amq import UpsertAMQAccountBody
-from nanapi.utils.clients import get_edgedb
-from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.amq.account_merge import AccountMergeResult, account_merge
+lazy from nanapi.database.amq.account_select import AccountSelectResult, account_select
+lazy from nanapi.database.amq.settings_merge import SettingsMergeResult, settings_merge
+lazy from nanapi.database.amq.settings_select_all import (
+    SettingsSelectAllResult,
+    settings_select_all,
+)
+lazy from nanapi.models.amq import UpsertAMQAccountBody
+lazy from nanapi.utils.clients import get_edgedb
+lazy from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/amq', tags=['amq'])
 

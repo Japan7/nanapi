@@ -1,12 +1,12 @@
-import asyncio
-import sys
-from collections.abc import Awaitable, Callable
-from functools import cache
-from typing import Any
+lazy import asyncio
+lazy import sys
+lazy from collections.abc import Awaitable, Callable
+lazy from functools import cache
+lazy from typing import Any
 
-from discord_webhook import AsyncDiscordWebhook
-from rich import traceback
-from rich.console import Console
+lazy from discord_webhook import AsyncDiscordWebhook
+lazy from rich import traceback
+lazy from rich.console import Console
 
 from nanapi.settings import ERROR_WEBHOOK_URL, INSTANCE_NAME
 

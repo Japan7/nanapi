@@ -1,22 +1,22 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, Response, status
-from gel import AsyncIOClient
+lazy from fastapi import Depends, Response, status
+lazy from gel import AsyncIOClient
 
-from nanapi.database.reminder.reminder_delete_by_id import (
+lazy from nanapi.database.reminder.reminder_delete_by_id import (
     ReminderDeleteByIdResult,
     reminder_delete_by_id,
 )
-from nanapi.database.reminder.reminder_insert_select import (
+lazy from nanapi.database.reminder.reminder_insert_select import (
     ReminderInsertSelectResult,
     reminder_insert_select,
 )
-from nanapi.database.reminder.reminder_select_all import (
+lazy from nanapi.database.reminder.reminder_select_all import (
     ReminderSelectAllResult,
     reminder_select_all,
 )
-from nanapi.models.reminder import NewReminderBody
-from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
+lazy from nanapi.models.reminder import NewReminderBody
+lazy from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/reminders', tags=['reminder'])
 

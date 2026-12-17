@@ -1,124 +1,148 @@
-import asyncio
-import base64
-import re
-from collections import defaultdict
-from datetime import datetime, timedelta
-from typing import Any, cast
-from uuid import UUID
+lazy import asyncio
+lazy import base64
+lazy import re
+lazy from collections import defaultdict
+lazy from datetime import datetime, timedelta
+lazy from typing import Any, cast
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Response, status
-from fastapi.responses import RedirectResponse
-from gel import AsyncIOClient, AsyncIOExecutor
-from gel.errors import CardinalityViolationError, ConstraintViolationError
-from meilisearch_python_sdk.models.search import SearchResults
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from fastapi.responses import RedirectResponse
+lazy from gel import AsyncIOClient, AsyncIOExecutor
+lazy from gel.errors import CardinalityViolationError, ConstraintViolationError
+lazy from meilisearch_python_sdk.models.search import SearchResults
 
-from nanapi.database.anilist.c_edge_select_filter_chara import CEdgeSelectFilterCharaResult
-from nanapi.database.anilist.c_edge_select_filter_media import (
+lazy from nanapi.database.anilist.c_edge_select_filter_chara import CEdgeSelectFilterCharaResult
+lazy from nanapi.database.anilist.c_edge_select_filter_media import (
     c_edge_select_filter_media,
 )
-from nanapi.database.anilist.c_edge_select_filter_staff import c_edge_select_filter_staff
-from nanapi.database.anilist.chara_get_random import chara_get_random
-from nanapi.database.anilist.chara_select import CharaSelectResult, chara_select
-from nanapi.database.anilist.media_select import media_select
-from nanapi.database.anilist.staff_select import staff_select
-from nanapi.database.waicolle.collection_add_media import (
+lazy from nanapi.database.anilist.c_edge_select_filter_staff import c_edge_select_filter_staff
+lazy from nanapi.database.anilist.chara_get_random import chara_get_random
+lazy from nanapi.database.anilist.chara_select import CharaSelectResult, chara_select
+lazy from nanapi.database.anilist.media_select import media_select
+lazy from nanapi.database.anilist.staff_select import staff_select
+lazy from nanapi.database.waicolle.collection_add_media import (
     CollectionAddMediaResult,
     collection_add_media,
 )
-from nanapi.database.waicolle.collection_add_staff import (
+lazy from nanapi.database.waicolle.collection_add_staff import (
     CollectionAddStaffResult,
     collection_add_staff,
 )
-from nanapi.database.waicolle.collection_delete import CollectionDeleteResult, collection_delete
-from nanapi.database.waicolle.collection_get_by_id import (
+lazy from nanapi.database.waicolle.collection_delete import (
+    CollectionDeleteResult,
+    collection_delete,
+)
+lazy from nanapi.database.waicolle.collection_get_by_id import (
     CollectionGetByIdResult,
     collection_get_by_id,
 )
-from nanapi.database.waicolle.collection_insert import CollectionInsertResult, collection_insert
-from nanapi.database.waicolle.collection_remove_media import (
+lazy from nanapi.database.waicolle.collection_insert import (
+    CollectionInsertResult,
+    collection_insert,
+)
+lazy from nanapi.database.waicolle.collection_remove_media import (
     CollectionRemoveMediaResult,
     collection_remove_media,
 )
-from nanapi.database.waicolle.collection_remove_staff import (
+lazy from nanapi.database.waicolle.collection_remove_staff import (
     CollectionRemoveStaffResult,
     collection_remove_staff,
 )
-from nanapi.database.waicolle.coupon_add_player import coupon_add_player
-from nanapi.database.waicolle.coupon_delete import CouponDeleteResult, coupon_delete
-from nanapi.database.waicolle.coupon_get_by_code import coupon_get_by_code
-from nanapi.database.waicolle.coupon_insert import CouponInsertResult, coupon_insert
-from nanapi.database.waicolle.coupon_select_all import CouponSelectAllResult, coupon_select_all
-from nanapi.database.waicolle.medias_pool_export import MediasPoolExportResult, medias_pool_export
-from nanapi.database.waicolle.player_add_coins import PlayerAddCoinsResult, player_add_coins
-from nanapi.database.waicolle.player_add_collection import (
+lazy from nanapi.database.waicolle.coupon_add_player import coupon_add_player
+lazy from nanapi.database.waicolle.coupon_delete import CouponDeleteResult, coupon_delete
+lazy from nanapi.database.waicolle.coupon_get_by_code import coupon_get_by_code
+lazy from nanapi.database.waicolle.coupon_insert import CouponInsertResult, coupon_insert
+lazy from nanapi.database.waicolle.coupon_select_all import (
+    CouponSelectAllResult,
+    coupon_select_all,
+)
+lazy from nanapi.database.waicolle.medias_pool_export import (
+    MediasPoolExportResult,
+    medias_pool_export,
+)
+lazy from nanapi.database.waicolle.player_add_coins import PlayerAddCoinsResult, player_add_coins
+lazy from nanapi.database.waicolle.player_add_collection import (
     PlayerAddCollectionResult,
     player_add_collection,
 )
-from nanapi.database.waicolle.player_add_media import PlayerAddMediaResult, player_add_media
-from nanapi.database.waicolle.player_add_staff import PlayerAddStaffResult, player_add_staff
-from nanapi.database.waicolle.player_collection_stats import (
+lazy from nanapi.database.waicolle.player_add_media import PlayerAddMediaResult, player_add_media
+lazy from nanapi.database.waicolle.player_add_staff import PlayerAddStaffResult, player_add_staff
+lazy from nanapi.database.waicolle.player_collection_stats import (
     PlayerCollectionStatsResult,
     player_collection_stats,
 )
-from nanapi.database.waicolle.player_freeze import PlayerFreezeResult, player_freeze
-from nanapi.database.waicolle.player_get_by_user import PlayerGetByUserResult, player_get_by_user
-from nanapi.database.waicolle.player_media_stats import PlayerMediaStatsResult, player_media_stats
-from nanapi.database.waicolle.player_merge import PlayerMergeResult, player_merge
-from nanapi.database.waicolle.player_remove_collection import (
+lazy from nanapi.database.waicolle.player_freeze import PlayerFreezeResult, player_freeze
+lazy from nanapi.database.waicolle.player_get_by_user import (
+    PlayerGetByUserResult,
+    player_get_by_user,
+)
+lazy from nanapi.database.waicolle.player_media_stats import (
+    PlayerMediaStatsResult,
+    player_media_stats,
+)
+lazy from nanapi.database.waicolle.player_merge import PlayerMergeResult, player_merge
+lazy from nanapi.database.waicolle.player_remove_collection import (
     PlayerRemoveCollectionResult,
     player_remove_collection,
 )
-from nanapi.database.waicolle.player_remove_media import (
+lazy from nanapi.database.waicolle.player_remove_media import (
     PlayerRemoveMediaResult,
     player_remove_media,
 )
-from nanapi.database.waicolle.player_remove_staff import (
+lazy from nanapi.database.waicolle.player_remove_staff import (
     PlayerRemoveStaffResult,
     player_remove_staff,
 )
-from nanapi.database.waicolle.player_select_all import player_select_all
-from nanapi.database.waicolle.player_select_by_chara import (
+lazy from nanapi.database.waicolle.player_select_all import player_select_all
+lazy from nanapi.database.waicolle.player_select_by_chara import (
     PlayerSelectByCharaResult,
     player_select_by_chara,
 )
-from nanapi.database.waicolle.player_staff_stats import PlayerStaffStatsResult, player_staff_stats
-from nanapi.database.waicolle.player_tracked_items import (
+lazy from nanapi.database.waicolle.player_staff_stats import (
+    PlayerStaffStatsResult,
+    player_staff_stats,
+)
+lazy from nanapi.database.waicolle.player_tracked_items import (
     PlayerTrackedItemsResult,
     player_tracked_items,
 )
-from nanapi.database.waicolle.rerollop_insert import rerollop_insert
-from nanapi.database.waicolle.roll_details_edges import roll_details_edges
-from nanapi.database.waicolle.roll_details_trackers import roll_details_trackers
-from nanapi.database.waicolle.roll_details_waifus import roll_details_waifus
-from nanapi.database.waicolle.rollop_insert import rollop_insert
-from nanapi.database.waicolle.trade_commit import trade_commit
-from nanapi.database.waicolle.trade_delete import TradeDeleteResult, trade_delete
-from nanapi.database.waicolle.trade_get_by_id import trade_get_by_id
-from nanapi.database.waicolle.trade_insert import trade_insert
-from nanapi.database.waicolle.trade_select import TradeSelectResult, trade_select
-from nanapi.database.waicolle.waifu_ascendable import waifu_ascendable
-from nanapi.database.waicolle.waifu_bulk_update import WaifuBulkUpdateResult, waifu_bulk_update
-from nanapi.database.waicolle.waifu_change_owner import waifu_change_owner
-from nanapi.database.waicolle.waifu_edged import waifu_edged
-from nanapi.database.waicolle.waifu_export import WaifuExportResult, waifu_export
-from nanapi.database.waicolle.waifu_insert import waifu_insert
-from nanapi.database.waicolle.waifu_replace_custom_position import (
+lazy from nanapi.database.waicolle.rerollop_insert import rerollop_insert
+lazy from nanapi.database.waicolle.roll_details_edges import roll_details_edges
+lazy from nanapi.database.waicolle.roll_details_trackers import roll_details_trackers
+lazy from nanapi.database.waicolle.roll_details_waifus import roll_details_waifus
+lazy from nanapi.database.waicolle.rollop_insert import rollop_insert
+lazy from nanapi.database.waicolle.trade_commit import trade_commit
+lazy from nanapi.database.waicolle.trade_delete import TradeDeleteResult, trade_delete
+lazy from nanapi.database.waicolle.trade_get_by_id import trade_get_by_id
+lazy from nanapi.database.waicolle.trade_insert import trade_insert
+lazy from nanapi.database.waicolle.trade_select import TradeSelectResult, trade_select
+lazy from nanapi.database.waicolle.waifu_ascendable import waifu_ascendable
+lazy from nanapi.database.waicolle.waifu_bulk_update import (
+    WaifuBulkUpdateResult,
+    waifu_bulk_update,
+)
+lazy from nanapi.database.waicolle.waifu_change_owner import waifu_change_owner
+lazy from nanapi.database.waicolle.waifu_edged import waifu_edged
+lazy from nanapi.database.waicolle.waifu_export import WaifuExportResult, waifu_export
+lazy from nanapi.database.waicolle.waifu_insert import waifu_insert
+lazy from nanapi.database.waicolle.waifu_replace_custom_position import (
     WaifuReplaceCustomPositionResult,
     waifu_replace_custom_position,
 )
-from nanapi.database.waicolle.waifu_select import WaifuSelectResult, waifu_select
-from nanapi.database.waicolle.waifu_select_by_chara import (
+lazy from nanapi.database.waicolle.waifu_select import WaifuSelectResult, waifu_select
+lazy from nanapi.database.waicolle.waifu_select_by_chara import (
     WaifuSelectByCharaResult,
     waifu_select_by_chara,
 )
-from nanapi.database.waicolle.waifu_select_by_user import waifu_select_by_user
-from nanapi.database.waicolle.waifu_track_unlocked import waifu_track_unlocked
-from nanapi.database.waicolle.waifu_update_ascended_from import waifu_update_ascended_from
-from nanapi.database.waicolle.waifu_update_custom_image_name import (
+lazy from nanapi.database.waicolle.waifu_select_by_user import waifu_select_by_user
+lazy from nanapi.database.waicolle.waifu_track_unlocked import waifu_track_unlocked
+lazy from nanapi.database.waicolle.waifu_update_ascended_from import waifu_update_ascended_from
+lazy from nanapi.database.waicolle.waifu_update_custom_image_name import (
     WaifuUpdateCustomImageNameResult,
     waifu_update_custom_image_name,
 )
-from nanapi.models.waicolle import (
+lazy from nanapi.models.waicolle import (
     COLLAGE_CHOICE,
     RANKS,
     AddPlayerCoinsBody,
@@ -149,16 +173,16 @@ from nanapi.models.waicolle import (
     StaffAlbumResult,
     UpsertPlayerBody,
 )
-from nanapi.settings import INSTANCE_NAME, TZ
-from nanapi.utils.clients import get_edgedb, get_meilisearch
-from nanapi.utils.collages import chara_album, waifu_collage
-from nanapi.utils.fastapi import (
+lazy from nanapi.settings import INSTANCE_NAME, TZ
+lazy from nanapi.utils.clients import get_edgedb, get_meilisearch
+lazy from nanapi.utils.collages import chara_album, waifu_collage
+lazy from nanapi.utils.fastapi import (
     HTTPExceptionModel,
     NanAPIRouter,
     client_id_param,
     get_client_edgedb,
 )
-from nanapi.utils.waicolle import (
+lazy from nanapi.utils.waicolle import (
     RE_SYMBOLES,
     REROLLS_MAX_RANKS,
     RNG,

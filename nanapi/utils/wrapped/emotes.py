@@ -1,10 +1,10 @@
-import random
+lazy import random
 
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_emote_stats import wrapped_get_emote_stats
-from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.database.wrapped.wrapped_get_emote_stats import wrapped_get_emote_stats
+lazy from nanapi.models.wrapped import WrappedEmbed, WrappedEmbedField
+lazy from nanapi.utils.wrapped.common import (
     COLOR_YELLOW,
     format_reaction_emoji,
     get_medal,

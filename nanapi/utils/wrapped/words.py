@@ -5,19 +5,19 @@ Identifies user's top words and characteristic words compared to community.
 No external NLP libraries required - uses simple frequency analysis.
 """
 
-import asyncio
-import math
-import re
-from collections import Counter
+lazy import asyncio
+lazy import math
+lazy import re
+lazy from collections import Counter
 
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_community_words import (
+lazy from nanapi.database.wrapped.wrapped_get_community_words import (
     wrapped_get_community_words,
 )
-from nanapi.database.wrapped.wrapped_get_user_words import wrapped_get_user_words
-from nanapi.models.wrapped import WrappedEmbed
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.database.wrapped.wrapped_get_user_words import wrapped_get_user_words
+lazy from nanapi.models.wrapped import WrappedEmbed
+lazy from nanapi.utils.wrapped.common import (
     COLOR_BLUE,
     MEDALS_EXTENDED,
     get_wrapped_footer,

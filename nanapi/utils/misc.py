@@ -1,16 +1,16 @@
-import asyncio
-import io
-import logging
-import time
-from functools import singledispatch, wraps
-from typing import Callable, ParamSpec, TypedDict, TypeVar
+lazy import asyncio
+lazy import io
+lazy import logging
+lazy import time
+lazy from functools import singledispatch, wraps
+lazy from typing import Callable, ParamSpec, TypedDict, TypeVar
 
-import aiohttp
-import backoff
-from yarl import URL
+lazy import aiohttp
+lazy import backoff
+lazy from yarl import URL
 
-from nanapi.settings import PRODUCER_TOKEN, PRODUCER_UPLOAD_ENDPOINT
-from nanapi.utils.clients import get_session
+lazy from nanapi.settings import PRODUCER_TOKEN, PRODUCER_UPLOAD_ENDPOINT
+lazy from nanapi.utils.clients import get_session
 
 conn_backoff = backoff.on_exception(
     backoff.expo,

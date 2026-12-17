@@ -1,9 +1,9 @@
-import random
-from collections import Counter
-from datetime import datetime
-from typing import Callable, Iterable, TypeVar
+lazy import random
+lazy from collections import Counter
+lazy from datetime import datetime
+lazy from typing import Callable, Iterable, TypeVar
 
-from nanapi.settings import TZ
+lazy from nanapi.settings import TZ
 
 T = TypeVar('T')
 

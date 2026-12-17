@@ -1,60 +1,63 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
 
-from nanapi.database.projection.projo_add_event import ProjoAddEventResult, projo_add_event
-from nanapi.database.projection.projo_add_external_media import (
+lazy from nanapi.database.projection.projo_add_event import ProjoAddEventResult, projo_add_event
+lazy from nanapi.database.projection.projo_add_external_media import (
     ProjoAddExternalMediaResult,
     projo_add_external_media,
 )
-from nanapi.database.projection.projo_add_media import ProjoAddMediaResult, projo_add_media
-from nanapi.database.projection.projo_delete import ProjoDeleteResult, projo_delete
-from nanapi.database.projection.projo_delete_upcoming_events import (
+lazy from nanapi.database.projection.projo_add_media import ProjoAddMediaResult, projo_add_media
+lazy from nanapi.database.projection.projo_delete import ProjoDeleteResult, projo_delete
+lazy from nanapi.database.projection.projo_delete_upcoming_events import (
     ProjoDeleteUpcomingEventsResult,
     projo_delete_upcoming_events,
 )
-from nanapi.database.projection.projo_insert import ProjoInsertResult, projo_insert
-from nanapi.database.projection.projo_participant_add import (
+lazy from nanapi.database.projection.projo_insert import ProjoInsertResult, projo_insert
+lazy from nanapi.database.projection.projo_participant_add import (
     ProjoParticipantAddResult,
     projo_participant_add,
 )
-from nanapi.database.projection.projo_participant_remove import (
+lazy from nanapi.database.projection.projo_participant_remove import (
     ProjoParticipantRemoveResult,
     projo_participant_remove,
 )
-from nanapi.database.projection.projo_remove_external_media import (
+lazy from nanapi.database.projection.projo_remove_external_media import (
     ProjoRemoveExternalMediaResult,
     projo_remove_external_media,
 )
-from nanapi.database.projection.projo_remove_media import (
+lazy from nanapi.database.projection.projo_remove_media import (
     ProjoRemoveMediaResult,
     projo_remove_media,
 )
-from nanapi.database.projection.projo_select import (
+lazy from nanapi.database.projection.projo_select import (
     PROJO_SELECT_STATUS,
     ProjoSelectResult,
     projo_select,
 )
-from nanapi.database.projection.projo_update_message_id import (
+lazy from nanapi.database.projection.projo_update_message_id import (
     ProjoUpdateMessageIdResult,
     projo_update_message_id,
 )
-from nanapi.database.projection.projo_update_name import ProjoUpdateNameResult, projo_update_name
-from nanapi.database.projection.projo_update_status import (
+lazy from nanapi.database.projection.projo_update_name import (
+    ProjoUpdateNameResult,
+    projo_update_name,
+)
+lazy from nanapi.database.projection.projo_update_status import (
     ProjoUpdateStatusResult,
     projo_update_status,
 )
-from nanapi.models.common import ParticipantAddBody
-from nanapi.models.projection import (
+lazy from nanapi.models.common import ParticipantAddBody
+lazy from nanapi.models.projection import (
     NewProjectionBody,
     ProjoAddExternalMediaBody,
     SetProjectionMessageIdBody,
     SetProjectionNameBody,
     SetProjectionStatusBody,
 )
-from nanapi.utils.anilist import fetch_media
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.utils.anilist import fetch_media
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/projections', tags=['projection'])
 

@@ -1,15 +1,15 @@
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
-from gel.errors import ConstraintViolationError
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
+lazy from gel.errors import ConstraintViolationError
 
-from nanapi.database.role.role_delete_by_role_id import (
+lazy from nanapi.database.role.role_delete_by_role_id import (
     RoleDeleteByRoleIdResult,
     role_delete_by_role_id,
 )
-from nanapi.database.role.role_insert_select import RoleInsertSelectResult, role_insert_select
-from nanapi.database.role.role_select_all import RoleSelectAllResult, role_select_all
-from nanapi.models.role import NewRoleBody
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.role.role_insert_select import RoleInsertSelectResult, role_insert_select
+lazy from nanapi.database.role.role_select_all import RoleSelectAllResult, role_select_all
+lazy from nanapi.models.role import NewRoleBody
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/roles', tags=['role'])
 

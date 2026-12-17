@@ -1,38 +1,41 @@
-from typing import Any, cast
+lazy from typing import Any, cast
 
-from fastapi import HTTPException, status
-from fastapi.responses import StreamingResponse
-from gel.errors import ConstraintViolationError
-from meilisearch_python_sdk.models.search import SearchResults
+lazy from fastapi import HTTPException, status
+lazy from fastapi.responses import StreamingResponse
+lazy from gel.errors import ConstraintViolationError
+lazy from meilisearch_python_sdk.models.search import SearchResults
 
-from nanapi.database.anilist.account_merge import AccountMergeResult, account_merge
-from nanapi.database.anilist.account_select_all import AccountSelectAllResult, account_select_all
-from nanapi.database.anilist.c_edge_select_filter_chara import (
+lazy from nanapi.database.anilist.account_merge import AccountMergeResult, account_merge
+lazy from nanapi.database.anilist.account_select_all import (
+    AccountSelectAllResult,
+    account_select_all,
+)
+lazy from nanapi.database.anilist.c_edge_select_filter_chara import (
     CEdgeSelectFilterCharaResult,
     c_edge_select_filter_chara,
 )
-from nanapi.database.anilist.c_edge_select_filter_media import (
+lazy from nanapi.database.anilist.c_edge_select_filter_media import (
     CEdgeSelectFilterMediaResult,
     c_edge_select_filter_media,
 )
-from nanapi.database.anilist.c_edge_select_filter_staff import (
+lazy from nanapi.database.anilist.c_edge_select_filter_staff import (
     CEdgeSelectFilterStaffResult,
     c_edge_select_filter_staff,
 )
-from nanapi.database.anilist.chara_select import CharaSelectResult, chara_select
-from nanapi.database.anilist.chara_select_birthday import chara_select_birthday
-from nanapi.database.anilist.entry_select_all import (
+lazy from nanapi.database.anilist.chara_select import CharaSelectResult, chara_select
+lazy from nanapi.database.anilist.chara_select_birthday import chara_select_birthday
+lazy from nanapi.database.anilist.entry_select_all import (
     ENTRY_SELECT_ALL_MEDIA_TYPE,
     EntrySelectAllResult,
     entry_select_all,
 )
-from nanapi.database.anilist.entry_select_filter_media import (
+lazy from nanapi.database.anilist.entry_select_filter_media import (
     EntrySelectFilterMediaResult,
     entry_select_filter_media,
 )
-from nanapi.database.anilist.media_select import MediaSelectResult, media_select
-from nanapi.database.anilist.staff_select import StaffSelectResult, staff_select
-from nanapi.models.anilist import (
+lazy from nanapi.database.anilist.media_select import MediaSelectResult, media_select
+lazy from nanapi.database.anilist.staff_select import StaffSelectResult, staff_select
+lazy from nanapi.models.anilist import (
     MEDIA_TYPES,
     CharaNameAutocompleteResult,
     MediaTitleAutocompleteResult,
@@ -40,10 +43,10 @@ from nanapi.models.anilist import (
     StaffNameAutocompleteResult,
     UpsertAnilistAccountBody,
 )
-from nanapi.settings import INSTANCE_NAME
-from nanapi.utils.clients import get_edgedb, get_meilisearch
-from nanapi.utils.collages import chara_collage, media_collage
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter
+lazy from nanapi.settings import INSTANCE_NAME
+lazy from nanapi.utils.clients import get_edgedb, get_meilisearch
+lazy from nanapi.utils.collages import chara_collage, media_collage
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter
 
 router = NanAPIRouter(prefix='/anilist', tags=['anilist'])
 

@@ -1,47 +1,47 @@
-import asyncio
-import re
-from collections import Counter
+lazy import asyncio
+lazy import re
+lazy from collections import Counter
 
-from gel import AsyncIOClient
+lazy from gel import AsyncIOClient
 
-from nanapi.database.wrapped.wrapped_get_conditional_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_conditional_stats import (
     WrappedGetConditionalStatsResult,
     wrapped_get_conditional_stats,
 )
-from nanapi.database.wrapped.wrapped_get_daily_tag_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_daily_tag_stats import (
     WrappedGetDailyTagStatsResult,
     wrapped_get_daily_tag_stats,
 )
-from nanapi.database.wrapped.wrapped_get_drop_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_drop_stats import (
     WrappedGetDropStatsResult,
     wrapped_get_drop_stats,
 )
-from nanapi.database.wrapped.wrapped_get_free_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_free_stats import (
     WrappedGetFreeStatsResult,
     wrapped_get_free_stats,
 )
-from nanapi.database.wrapped.wrapped_get_reroll_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_reroll_stats import (
     WrappedGetRerollStatsResult,
     wrapped_get_reroll_stats,
 )
-from nanapi.database.wrapped.wrapped_get_roll_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_roll_stats import (
     WrappedGetRollStatsResult,
     wrapped_get_roll_stats,
 )
-from nanapi.database.wrapped.wrapped_get_trade_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_trade_stats import (
     WrappedGetTradeStatsResult,
     wrapped_get_trade_stats,
 )
-from nanapi.database.wrapped.wrapped_get_wasabi_messages import (
+lazy from nanapi.database.wrapped.wrapped_get_wasabi_messages import (
     WrappedGetWasabiMessagesResult,
     wrapped_get_wasabi_messages,
 )
-from nanapi.database.wrapped.wrapped_get_wasabi_stats import (
+lazy from nanapi.database.wrapped.wrapped_get_wasabi_stats import (
     WrappedGetWasabiStatsResult,
     wrapped_get_wasabi_stats,
 )
-from nanapi.models.wrapped import WrappedEmbed
-from nanapi.utils.wrapped.common import (
+lazy from nanapi.models.wrapped import WrappedEmbed
+lazy from nanapi.utils.wrapped.common import (
     COLOR_PURPLE,
     MEDALS,
     build_rank_distribution,

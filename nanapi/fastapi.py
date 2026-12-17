@@ -1,15 +1,15 @@
-import asyncio
-import logging
-import sys
-from contextlib import asynccontextmanager
-from datetime import date, datetime, timedelta
-from random import randint
+lazy import asyncio
+lazy import logging
+lazy import sys
+lazy from contextlib import asynccontextmanager
+lazy from datetime import date, datetime, timedelta
+lazy from random import randint
 
-from fastapi import FastAPI, Request, status
-from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.routing import APIRoute
+lazy from fastapi import FastAPI, Request, status
+lazy from fastapi.middleware.gzip import GZipMiddleware
+lazy from fastapi.routing import APIRoute
 
-from nanapi.routers import (
+lazy from nanapi.routers import (
     ai,
     amq,
     anilist,
@@ -27,15 +27,15 @@ from nanapi.routers import (
     waicolle,
     wrapped,
 )
-from nanapi.settings import (
+lazy from nanapi.settings import (
     ERROR_WEBHOOK_URL,
     FASTAPI_CONFIG,
     INSTANCE_NAME,
     LOG_LEVEL,
     PROFILING,
 )
-from nanapi.utils.logs import get_traceback, get_traceback_str, webhook_post_error
-from nanapi.utils.waicolle import load_rolls
+lazy from nanapi.utils.logs import get_traceback, get_traceback_str, webhook_post_error
+lazy from nanapi.utils.waicolle import load_rolls
 
 logger = logging.getLogger(__name__)
 

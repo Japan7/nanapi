@@ -1,13 +1,13 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, Response, status
-from gel import AsyncIOClient
+lazy from fastapi import Depends, Response, status
+lazy from gel import AsyncIOClient
 
-from nanapi.database.ai.skill_delete_by_id import SkillDeleteByIdResult, skill_delete_by_id
-from nanapi.database.ai.skill_insert import SkillInsertResult, skill_insert
-from nanapi.database.ai.skill_select_all import SkillSelectAllResult, skill_select_all
-from nanapi.models.ai import InsertSkillBody
-from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
+lazy from nanapi.database.ai.skill_delete_by_id import SkillDeleteByIdResult, skill_delete_by_id
+lazy from nanapi.database.ai.skill_insert import SkillInsertResult, skill_insert
+lazy from nanapi.database.ai.skill_select_all import SkillSelectAllResult, skill_select_all
+lazy from nanapi.models.ai import InsertSkillBody
+lazy from nanapi.utils.fastapi import NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/ai', tags=['ai'])
 

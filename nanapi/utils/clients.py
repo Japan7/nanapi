@@ -1,9 +1,9 @@
-from functools import cache
-from typing import cast
+lazy from functools import cache
+lazy from typing import cast
 
-import aiohttp
-import gel
-import meilisearch_python_sdk
+lazy import aiohttp
+lazy import gel
+lazy import meilisearch_python_sdk
 
 from nanapi.settings import EDGEDB_CONFIG, MEILISEARCH_CONFIG, MEILISEARCH_HOST_URL
 

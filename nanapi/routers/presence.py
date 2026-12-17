@@ -1,20 +1,20 @@
-from uuid import UUID
+lazy from uuid import UUID
 
-from fastapi import Depends, HTTPException, Response, status
-from gel import AsyncIOClient
-from gel.errors import ConstraintViolationError
+lazy from fastapi import Depends, HTTPException, Response, status
+lazy from gel import AsyncIOClient
+lazy from gel.errors import ConstraintViolationError
 
-from nanapi.database.presence.presence_delete_by_id import (
+lazy from nanapi.database.presence.presence_delete_by_id import (
     PresenceDeleteByIdResult,
     presence_delete_by_id,
 )
-from nanapi.database.presence.presence_insert import PresenceInsertResult, presence_insert
-from nanapi.database.presence.presence_select_all import (
+lazy from nanapi.database.presence.presence_insert import PresenceInsertResult, presence_insert
+lazy from nanapi.database.presence.presence_select_all import (
     PresenceSelectAllResult,
     presence_select_all,
 )
-from nanapi.models.presence import NewPresenceBody
-from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
+lazy from nanapi.models.presence import NewPresenceBody
+lazy from nanapi.utils.fastapi import HTTPExceptionModel, NanAPIRouter, get_client_edgedb
 
 router = NanAPIRouter(prefix='/presences', tags=['presence'])
 
