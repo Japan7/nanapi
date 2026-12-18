@@ -1,4 +1,5 @@
 lazy import asyncio
+lazy import dataclasses
 lazy import json
 lazy import logging
 lazy import time
@@ -380,7 +381,7 @@ class Userlist:
             service=self.service.value,
             username=self.username,
             type=media_type.value,
-            entries=list(entries),
+            entries=[dataclasses.asdict(e) for e in entries],
         )
         return edgedb_data
 
