@@ -40,7 +40,7 @@ dependencies = [
 dev = [
     "pyright==1.1.414",
     "ruff==0.17.7",
-    "uvicorn==0.57.0",
+    "uvicorn==0.58.0",
     "gel-pydantic-codegen==2.0.0",
     "pyinstrument==5.1.4",
     "fawltydeps==0.20.0",
