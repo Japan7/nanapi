@@ -160,6 +160,7 @@ cython_debug/
 #.idea/
 
 /.vscode/*
+!/.vscode/extensions.json
 !/.vscode/*.example.json
 /nanapi/local_settings.py
 /gel.local.toml
