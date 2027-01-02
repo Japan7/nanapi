@@ -548,7 +548,7 @@ wheels = [
 
 [[package]]
 name = "hypercorn"
-version = "0.18.0"
+version = "0.19.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h11" },
@@ -556,9 +556,9 @@ dependencies = [
     { name = "priority" },
     { name = "wsproto" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/01/39f41a014b83dd5c795217362f2ca9071cf243e6a75bdcd6cd5b944658cc/hypercorn-0.18.0.tar.gz", hash = "sha256:d63267548939c46b0247dc8e5b45a9947590e35e64ee73a23c074aa3cf88e9da", size = 68420, upload-time = "2025-11-08T13:54:04.78Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/88/d4108c57ab44516ed259ddb30e574663b93194445794556e58bfc3713349/hypercorn-0.19.1.tar.gz", hash = "sha256:5ca390166f96f72e5bf6a8d384a6b0f1053d9aac8862bc49bc5f8f6f8b82c987", size = 77029, upload-time = "2026-12-29T22:45:31.803Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/35/850277d1b17b206bd10874c8a9a3f52e059452fb49bb0d22cbb908f6038b/hypercorn-0.18.0-py3-none-any.whl", hash = "sha256:225e268f2c1c2f28f6d8f6db8f40cb8c992963610c5725e13ccfcddccb24b1cd", size = 61640, upload-time = "2025-11-08T13:54:03.202Z" },
+    { url = "https://files.pythonhosted.org/packages/38/55/88b791404b0b5d55d0e06b1dcfbfc844144a1a6ff1272fa436e3d9ad9998/hypercorn-0.19.1-py3-none-any.whl", hash = "sha256:b5a027d7a5b0cdac82b84b450a58d949eee8b2c5769ca612e835d98c8a644f36", size = 64327, upload-time = "2026-12-29T22:45:30.355Z" },
 ]
 
 [[package]]
@@ -824,7 +824,7 @@ requires-dist = [
     { name = "fastapi", specifier = "==0.170.3" },
     { name = "faust-cchardet", specifier = "==3.2.0" },
     { name = "gel", specifier = "==3.1.0" },
-    { name = "hypercorn", specifier = "==0.18.0" },
+    { name = "hypercorn", specifier = "==0.19.1" },
     { name = "icalendar", specifier = "==7.3.3" },
     { name = "meilisearch-python-sdk", specifier = "==8.1.6" },
     { name = "numpy", specifier = "==2.6.0" },
